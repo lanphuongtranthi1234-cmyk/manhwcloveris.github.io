@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Một Chút Tâm Thư Be Bé - CLOVERIS × Minh Anh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #fdeaf1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      color: #6b3b4e;
+    }
+
+    .font-title, h1, h2, h3 {
+      font-family: 'Baloo 2', 'Be Vietnam Pro', sans-serif;
+    }
+
+    #app-frame {
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      height: 100dvh;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(212, 93, 139, 0.25);
+      background: #fff5f8;
+    }
+
+    @media (min-width: 460px) {
+      #app-frame {
+        height: 92vh;
+        max-height: 860px;
+        border-radius: 36px;
+        border: 6px solid #fff;
+      }
+    }
+
+    /* ===== HIỆU ỨNG TUYẾT RƠI NHẸ CHO TẤT CẢ CÁC TRANG ===== */
+    #snowLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 40;
+    }
+    .snowflake {
+      position: absolute;
+      top: -18px;
+      color: #ffffff;
+      text-shadow: 0 0 6px rgba(255, 192, 215, 0.85);
+      user-select: none;
+      pointer-events: none;
+      animation-name: snowFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      will-change: transform, opacity;
+    }
+    @keyframes snowFall {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: var(--snow-opacity, 0.85); }
+      88% { opacity: var(--snow-opacity, 0.85); }
+      100% { transform: translate3d(var(--snow-drift, 24px), 106vh, 0) rotate(220deg); opacity: 0; }
+    }
+
+    .bg-stripes-stars {
+      background-color: #fff6f9;
+      background-image:
+        radial-gradient(circle, rgba(255, 192, 215, 0.45) 1.5px, transparent 1.5px),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 218, 232, 0.45) 0px,
+          rgba(255, 218, 232, 0.45) 18px,
+          rgba(255, 255, 255, 0.9) 18px,
+          rgba(255, 255, 255, 0.9) 36px
+        );
+      background-size: 40px 40px, 100% 100%;
+    }
+
+    .bg-gingham {
+      background-color: #fff;
+      background-image:
+        linear-gradient(90deg, rgba(255, 189, 214, 0.35) 50%, transparent 50%),
+        linear-gradient(rgba(255, 189, 214, 0.35) 50%, transparent 50%);
+      background-size: 44px 44px;
+    }
+
+    .bg-argyle {
+      background-color: #fff5f9;
+      background-image:
+        linear-gradient(45deg, rgba(255, 198, 220, 0.32) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 198, 220, 0.32) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 215, 230, 0.35) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 215, 230, 0.35) 75%);
+      background-size: 56px 56px;
+      background-position: 0 0, 0 28px, 28px -28px, -28px 0px;
+    }
+
+    .bg-page9 {
+      background-color: #fff7fa;
+      background-image:
+        radial-gradient(circle, rgba(244, 166, 197, 0.42) 2.2px, transparent 2.4px),
+        linear-gradient(180deg, #f8d4e3 0 22px, transparent 22px),
+        linear-gradient(0deg, #f8d4e3 0 22px, transparent 22px);
+      background-size: 28px 28px, 100% 100%, 100% 100%;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .screen.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+      z-index: 10;
+    }
+
+    .pink-scroll::-webkit-scrollbar { width: 6px; }
+    .pink-scroll::-webkit-scrollbar-track { background: #ffeef4; border-radius: 99px; }
+    .pink-scroll::-webkit-scrollbar-thumb { background: #f59bbe; border-radius: 99px; }
+
+    @keyframes gentlePop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.015, 0.985); }
+      75% { transform: scale(0.992, 1.006); }
+      100% { transform: scale(1); }
+    }
+    .tap-btn {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background-color 0.16s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .tap-btn:active { transform: scale(0.972); }
+    .tap-btn.gentle-pop { animation: gentlePop 0.26s ease-out; }
+
+    .floating-icon {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 1.05rem;
+      animation: floatBurst 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes floatBurst {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.7); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.08) rotate(var(--rot)); }
+    }
+
+    .btn-tiep-theo {
+      background-color: #d45d8b;
+      padding: 10px 28px;
+      border-radius: 18px;
+      box-shadow: 0 6px 16px rgba(212, 93, 139, 0.3);
+      border: none;
+    }
+    .sticker-text {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #d45d8b;
+      -webkit-text-stroke: 4px #ffffff;
+      paint-order: stroke fill;
+      display: inline-block;
+    }
+
+    .reveal-hidden { opacity: 0; transform: translateY(10px); pointer-events: none; }
+    .reveal-show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      25%, 75% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+    }
+    .shake { animation: shakeError 0.32s ease; }
+
+    .question-pill {
+      background: #ffdbe8;
+      border: 2px solid #ffc2d9;
+      border-radius: 9999px;
+      padding: 16px 24px;
+      box-shadow: 0 6px 16px rgba(212, 93, 139, 0.14);
+      text-align: center;
+      width: 100%;
+      max-width: 340px;
+    }
+    .question-pill-text {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: 1.28rem;
+      line-height: 1.35;
+      color: #c94e7d;
+      -webkit-text-stroke: 3.5px #ffffff;
+      paint-order: stroke fill;
+    }
+    .choice-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 120px;
+    }
+    .btn-choice-yes {
+      background: #cf4e80;
+      color: #ffffff;
+      border: none;
+      border-radius: 16px;
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      box-shadow: 0 6px 14px rgba(207, 78, 128, 0.32);
+      transition: all 0.22s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-choice-no {
+      background: #ffffff;
+      color: #cf4e80;
+      border: 2px solid #e6d6dc;
+      border-radius: 16px;
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.08);
+      transition: all 0.22s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    @keyframes spinCD {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spotify-corner {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cd-mini {
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      background:
+        radial-gradient(circle at center, #fff5f8 0 6px, #d45d8b 6px 8px, transparent 8px),
+        repeating-radial-gradient(circle at center, #2d1b24 0 1.5px, #4a2a3b 1.5px 3px);
+      border: 2px solid #ffc8dd;
+      box-shadow: 0 4px 12px rgba(212, 93, 139, 0.25);
+      animation: spinCD 6s linear infinite;
+    }
+
+    .tinder-card {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #ffffff 0%, #fff4f8 100%);
+      border-radius: 28px;
+      border: 3px solid #ffc8dd;
+      box-shadow: 0 14px 32px rgba(212, 93, 139, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 20px 26px;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 112px;
+      background: linear-gradient(180deg, #ffd6e6 0%, #ffe6f0 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 78%);
+      border-bottom: 2px solid #ffc2d9;
+      z-index: 1;
+    }
+
+    .keypad-btn {
+      width: 68px; height: 68px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2.5px solid #ffc8dd;
+      color: #c94e7d;
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 1.6rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .letter-paper {
+      background: #fffdfd;
+      border: 2px solid #ffc6dc;
+      border-radius: 22px;
+      box-shadow: 0 10px 24px rgba(212, 93, 139, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .letter-paper::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 10px;
+      background: repeating-linear-gradient(-45deg, #f28bb2, #f28bb2 10px, #fff 10px, #fff 20px);
+    }
+
+    @keyframes letterFloat {
+      0%, 100% { transform: translateY(0px) rotate(-0.5deg); }
+      50% { transform: translateY(-7px) rotate(0.7deg); }
+    }
+    .floating-letter {
+      animation: letterFloat 3.6s ease-in-out infinite;
+      will-change: transform;
+    }
+    .floating-letter:hover { animation-play-state: paused; }
+  </style>
+</head>
+<body>
+  <div id="app-frame">
+
+    <!-- Lớp tuyết rơi nhẹ xuyên suốt tất cả các trang -->
+    <div id="snowLayer" aria-hidden="true"></div>
+
+    <!-- Đĩa CD Spotify mini góc trên phải -->
+    <div id="spotifyCorner" class="spotify-corner">
+      <a id="spotifyDiscLink" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer"
+         title="Mở Spotify" class="tap-btn cd-mini block"></a>
+      <button id="btnToggleMusicForm" type="button" title="Đổi nhạc Spotify riêng"
+              class="tap-btn w-6 h-6 rounded-full bg-white/95 border border-[#ffc8dd] text-[#c94e7d] text-xs font-bold shadow-sm">
+        +
+      </button>
+      <div id="musicFormBox" class="hidden absolute right-0 top-12 w-64 bg-white rounded-2xl border-2 border-[#ffc8dd] p-3 shadow-lg space-y-2">
+        <p class="text-[11px] font-bold text-[#c94e7d]">Nhạc Spotify riêng của bạn</p>
+        <input id="spotifyTrackInput" type="url" placeholder="Dán link track/playlist Spotify..."
+               class="w-full rounded-xl bg-[#fff7fa] border border-[#ffd4e5] px-2.5 py-1.5 text-xs font-semibold text-[#6b3b4e] focus:outline-none focus:border-[#d45d8b]" />
+        <button id="btnSaveSpotify" type="button" class="tap-btn w-full py-1.5 rounded-xl bg-[#d45d8b] text-white text-xs font-bold">
+          Lưu cho phiên này
+        </button>
+        <div id="spotifyEmbedWrap" class="hidden rounded-xl overflow-hidden border border-[#ffd4e5]"></div>
+      </div>
+    </div>
+
+    <!-- TRANG 1 -->
+    <section id="screen-1" class="screen active bg-stripes-stars p-5 items-center justify-center">
+      <div class="pointer-events-none absolute top-4 left-4 text-xl opacity-80">✨</div>
+      <div class="pointer-events-none absolute bottom-5 left-5 text-xl opacity-80">🌸</div>
+      <div class="relative w-full h-full max-h-[760px] flex flex-col">
+        <div class="absolute -top-4 -left-2 text-[2.5rem] z-20 rotate-[-14deg] pointer-events-none">🎀</div>
+        <div class="absolute -bottom-3 -right-2 text-[2.5rem] z-20 rotate-[14deg] pointer-events-none">🎀</div>
+        <div class="flex-1 bg-white/95 rounded-[30px] border-[3px] border-[#ffc8dd] shadow-[0_14px_34px_rgba(212,93,139,0.2)] flex flex-col overflow-hidden p-5 pt-7">
+          <h1 class="font-bold text-center text-[1.68rem] leading-tight text-[#d45d8b] mb-3 shrink-0">
+            Một Chút Tâm Thư Be Bé 🍀
+          </h1>
+          <div id="letterScrollBox" class="pink-scroll flex-1 overflow-y-auto pr-2.5 text-[14.8px] leading-[1.78] font-semibold text-[#6b3b4e] space-y-4">
+            <p>Xin chào Cloveris, xin chào đồng Cỏ, tớ là Lãng aka Minh Anh. Tớ xin phép tặng Cloveris của chúng ta một trang web này🥳🥳 hãy tìm tên mình và đọc nhe🫢</p>
+            <p>Trước hết, tớ xin chúc mọi người có một cái giáng sinh thật vui vẻ, chúc mọi người thi thật tốt vì đợt này là mùa thi mất rùi💯🫠 chúc mọi người có một cái nô en ấm áp bên người thương (CORTIS) nhenn😆😆</p>
+            <p>Hiện tại ở ngoài Bắc hình như cũng đang khá lạnh, yêu cầu các đồng Cỏ phải FaSHioN và phải thật ấm áp nhé!💃🏻💃🏻Nhớ uống nước đầy đủ, ăn no ngủ kĩ vì tụi mình vẫn còn là côn nít đó👶🏿(không ấm qua Minh Anh thơm phát 💆🏻‍♂️)</p>
+            <p>Dù mới đồng hành với mọi người không lâu, nhưng mọi người để lại cho Minh Anh quá nhiều kỷ niệm đẹp (xin phép khắc ghi vào tâm trí nhé 😏) tui mới vô và cũng không ngờ là mọi người có thể nhớ được sinh nhật tui luôn cơ, và điều làm tui bất ngờ hơn nữa chính là hơn 40 lời chúc từ Cloveris đã bay thẳng vào mặt tui🤧🤧 va toi da khoc😭🥀</p>
+            <p>Đây chỉ là những lời chúc bé nhỏ từ một người xa lạ đã coi mọi người là gia đình, mong mọi người cảm thấy vui vẻ và hãy giữ tâm trạng thoải mái nhất trước khi đọc nhéee🥹🫶🏻</p>
+            <div class="bg-[#fff4f8] border border-dashed border-[#f7b2cd] rounded-2xl p-3.5 text-center space-y-1 text-[#c94e7d] font-bold">
+              <p>gửi: <span class="tracking-wide">CLOVERIS</span> 🍀</p>
+              <p>người gửi: <span>Minh Anh</span> 🎀</p>
+            </div>
+            <div id="nextBtnContainer" class="pt-3 pb-3 flex flex-col items-center justify-center transition-all duration-300 reveal-hidden">
+              <button id="btnTiepTheo" type="button" class="btn-tiep-theo tap-btn">
+                <span class="sticker-text">tiếp theoo</span>
+              </button>
+            </div>
+          </div>
+          <p id="scrollHint" class="text-center text-[11.5px] font-bold text-[#d45d8b] mt-2 shrink-0">
+            Cuộn xuống cuối để mở tiếp nhé ↓ ✨
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG 2 -->
+    <section id="screen-2" class="screen bg-stripes-stars p-5 items-center justify-center">
+      <div class="pointer-events-none absolute top-6 left-6 text-2xl">🎀</div>
+      <div class="pointer-events-none absolute top-8 right-16 text-xl">✨</div>
+      <div class="pointer-events-none absolute bottom-8 left-8 text-2xl">🍀</div>
+      <div class="pointer-events-none absolute bottom-7 right-7 text-2xl">💖</div>
+      <div class="w-full h-full flex flex-col items-center justify-center gap-6">
+        <div class="question-pill">
+          <h3 id="questionText" class="question-pill-text">Nàng có muốn đọc tâm thư hămm??</h3>
+        </div>
+        <div id="choiceRow" class="choice-row">
+          <button id="btnDaCo" type="button" class="tap-btn btn-choice-yes">DẠ CÓ</button>
+          <button id="btnDaHam" type="button" class="tap-btn btn-choice-no">DẠ HĂM</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG 7 -->
+    <section id="screen-7" class="screen bg-gingham p-6 items-center justify-center">
+      <div class="pointer-events-none absolute top-5 left-5 text-2xl">🎀</div>
+      <div class="pointer-events-none absolute bottom-5 left-6 text-2xl">🍀</div>
+      <div class="w-full max-w-[330px] bg-white/92 rounded-[32px] border-[3px] border-[#ffc8dd] px-6 py-7 flex flex-col items-center">
+        <div class="text-3xl mb-1">🔒💖✨</div>
+        <h2 class="font-bold text-[1.5rem] text-[#c94e7d] text-center">Mở Khóa Tâm Thư</h2>
+        <p class="text-[12.5px] font-bold text-[#a3637d] mt-1 mb-5 text-center bg-[#fff2f7] px-3 py-1 rounded-full border border-[#ffd6e6]">
+          Gợi ý: Ngày lễ Noel (DDMM) 🎄
+        </p>
+        <div id="pinDotsContainer" class="flex items-center justify-center gap-3.5 mb-2">
+          <div class="pin-dot w-11 h-12 rounded-2xl border-2 border-[#f7b2cd] bg-[#fff7fa] flex items-center justify-center text-2xl text-[#c94e7d]"></div>
+          <div class="pin-dot w-11 h-12 rounded-2xl border-2 border-[#f7b2cd] bg-[#fff7fa] flex items-center justify-center text-2xl text-[#c94e7d]"></div>
+          <div class="pin-dot w-11 h-12 rounded-2xl border-2 border-[#f7b2cd] bg-[#fff7fa] flex items-center justify-center text-2xl text-[#c94e7d]"></div>
+          <div class="pin-dot w-11 h-12 rounded-2xl border-2 border-[#f7b2cd] bg-[#fff7fa] flex items-center justify-center text-2xl text-[#c94e7d]"></div>
+        </div>
+        <p id="pinMessage" class="text-[12.5px] font-bold text-[#e0527c] min-h-[20px] mb-3 text-center"></p>
+        <div class="grid grid-cols-3 gap-3.5 justify-items-center">
+          <button type="button" class="keypad-btn tap-btn" data-key="1">1</button>
+          <button type="button" class="keypad-btn tap-btn" data-key="2">2</button>
+          <button type="button" class="keypad-btn tap-btn" data-key="3">3</button>
+          <button type="button" class="keypad-btn tap-btn" data-key="4">4</button>
+          <button type="button" class="keypad-btn tap-btn" data-key="5">5</button>
+          <button type="button" class="keypad-btn tap-btn" data-key="6">6</button>
+          <button type="button" class="keypad-btn tap-btn" data-key="7">7</button>
+          <button type="button" class="keypad-btn tap-btn" data-key="8">8</button>
+          <button type="button" class="keypad-btn tap-btn" data-key="9">9</button>
+          <button type="button" id="btnPinClear" class="keypad-btn tap-btn text-sm">Xóa hết</button>
+          <button type="button" class="keypad-btn tap-btn" data-key="0">0</button>
+          <button type="button" id="btnPinDelete" class="keypad-btn tap-btn text-xl">⌫</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG 8 -->
+    <section id="screen-8" class="screen bg-argyle p-4 flex flex-col">
+      <div class="w-full bg-white/92 rounded-2xl border-2 border-[#ffc8dd] px-3.5 py-2.5 flex flex-col gap-2 shrink-0 z-30">
+        <div class="flex items-center justify-between gap-2 pr-14">
+          <span class="font-bold text-[#c94e7d] text-[1rem]">🎀 Tìm Tên Cậu Nha</span>
+          <div class="flex items-center gap-1.5">
+            <span id="cardCounter" class="text-[11px] font-bold text-white bg-[#d45d8b] px-2.5 py-1 rounded-full">
+              Còn lại: 61 / 61
+            </span>
+            <button id="btnShuffle" type="button" class="tap-btn w-7 h-7 rounded-full bg-[#fff0f6] border border-[#ffc8dd] text-sm">🔀</button>
+          </div>
+        </div>
+        <div class="relative">
+          <input id="searchMember" type="text" placeholder="Tìm nhanh tên thành viên... 🔍" class="w-full rounded-xl bg-[#fff7fa] border border-[#ffd4e5] px-3 py-1.5 text-[13px] font-semibold text-[#6b3b4e] focus:outline-none focus:border-[#d45d8b]" />
+          <div id="searchResults" class="hidden absolute left-0 right-0 top-full mt-1 max-h-44 overflow-y-auto bg-white border-2 border-[#ffc8dd] rounded-2xl shadow-lg p-1.5 pink-scroll z-50"></div>
+        </div>
+      </div>
+
+      <div class="flex-1 flex flex-col items-center justify-center relative my-3">
+        <div id="cardStack" class="relative w-full max-w-[300px] h-[355px]"></div>
+      </div>
+
+      <div class="flex flex-col items-center gap-2.5 pb-2 shrink-0 z-20">
+        <p class="text-[11.5px] font-bold text-[#b85a7d] bg-white/85 px-3 py-0.5 rounded-full border border-[#ffd8e7]">
+          Quẹt trái/phải đều qua thư mới • Bấm để mở 💌✨
+        </p>
+        <div class="flex items-center justify-center gap-4">
+          <button id="btnSwipeLeft" type="button" class="tap-btn w-14 h-14 rounded-full bg-white border-2 border-[#ffc8dd] text-[#d45d8b] text-2xl">⬅️</button>
+          <button id="btnOpenCurrent" type="button" class="tap-btn px-6 py-3 rounded-full bg-[#d45d8b] text-white font-bold text-[1.08rem]">Mở Thư 💌</button>
+          <button id="btnSwipeRight" type="button" class="tap-btn w-14 h-14 rounded-full bg-white border-2 border-[#ffc8dd] text-[#d45d8b] text-2xl">➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG 9 -->
+    <section id="screen-9" class="screen bg-page9">
+      <div class="pink-scroll flex-1 overflow-y-auto px-4 py-6 space-y-5">
+        <div class="flex items-center justify-between bg-white/92 rounded-2xl border-2 border-[#ffc8dd] px-3.5 py-2.5 pr-14">
+          <div>
+            <h2 class="font-bold text-[1.15rem] text-[#c94e7d]">💌 Góc Tâm Thư Cloveris</h2>
+            <p class="text-[11px] font-semibold text-[#9c5a74]">Gửi xong thư sẽ bay lơ lửng ✨</p>
+          </div>
+          <button id="btnBackToDeck" type="button" class="tap-btn px-3 py-1.5 rounded-xl bg-[#fff0f6] border border-[#ffc8dd] text-xs font-bold text-[#c94e7d]">
+            ← Hộp thư
+          </button>
+        </div>
+
+        <form id="communityLetterForm" class="letter-paper p-4 pt-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-[#c94e7d] text-base">✉️ Viết lá thư của bạn 🎀</span>
+            <span class="text-[11px] font-bold text-[#b36c88]">Email để xóa</span>
+          </div>
+          <input id="senderName" type="text" required placeholder="Tên hoặc biệt danh của bạn..." class="w-full rounded-xl bg-[#fff7fa] border border-[#ffd4e5] px-3 py-2 text-xs font-semibold text-[#6b3b4e] focus:outline-none focus:border-[#d45d8b]" />
+          <input id="senderEmail" type="email" required placeholder="Email của bạn (chỉ bạn mới xóa được thư này)..." class="w-full rounded-xl bg-[#fff7fa] border border-[#ffd4e5] px-3 py-2 text-xs font-semibold text-[#6b3b4e] focus:outline-none focus:border-[#d45d8b]" />
+          <textarea id="senderMessage" rows="4" required placeholder="Gửi đôi lời ấm áp cho Cloveris & Minh Anh..." class="w-full rounded-xl bg-[#fff7fa] border border-[#ffd4e5] px-3 py-2 text-xs font-semibold text-[#6b3b4e] focus:outline-none focus:border-[#d45d8b] resize-none"></textarea>
+          <button type="submit" class="tap-btn w-full py-2.5 rounded-2xl bg-[#d45d8b] hover:bg-[#c44a79] text-white font-bold text-sm shadow-md">
+            Gửi cho mọi người 💌
+          </button>
+          <p id="communityFeedback" class="text-xs font-bold text-center text-[#c94e7d] min-h-[16px]"></p>
+        </form>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm text-[#b83f6d]">🎈 Tâm thư đang bay</h3>
+            <span id="communityCount" class="text-[11px] font-bold text-[#d45d8b] bg-white px-2.5 py-0.5 rounded-full border border-[#ffc8dd]">0 thư</span>
+          </div>
+          <div id="communityLettersList" class="space-y-3"></div>
+        </div>
+
+        <footer class="bg-white/95 rounded-[26px] border-2 border-[#ffc8dd] p-4 text-center space-y-3 mb-4">
+          <p class="font-bold text-sm text-[#c94e7d] leading-snug">
+            LIÊN HỆ HOẶC THEO DÕI MINH ANH NHÉ!!😚
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <a href="https://www.facebook.com/share/1Cosm5Mb3Q/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
+               class="tap-btn flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-[#fff0f6] border-2 border-[#f49bc0] text-[#c94e7d] font-bold text-sm">
+              <span class="w-6 h-6 rounded-full bg-[#ff5c9d] text-white flex items-center justify-center font-bold text-xs">f</span>
+              <span>Minh Anh</span>
+            </a>
+            <a href="https://www.instagram.com/tmha.08?fqnt=MTgyb2M3M3FyN2ltcA==" target="_blank" rel="noopener noreferrer"
+               class="tap-btn flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-[#fff0f6] border-2 border-[#f49bc0] text-[#c94e7d] font-bold text-sm">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="igGrad" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f58529"/>
+                    <stop offset="50%" stop-color="#dd2a7b"/>
+                    <stop offset="100%" stop-color="#8134af"/>
+                  </linearGradient>
+                </defs>
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#igGrad)" stroke-width="2.2"/>
+                <circle cx="12" cy="12" r="4.3" stroke="url(#igGrad)" stroke-width="2.2"/>
+                <circle cx="17.3" cy="6.7" r="1.3" fill="url(#igGrad)"/>
+              </svg>
+              <span>Minh Anh</span>
+            </a>
+            <a href="https://www.tiktok.com/@tmaj.ah?_r=1&_t=ZS-9CNXsvBecbe" target="_blank" rel="noopener noreferrer"
+               class="tap-btn flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-[#fff0f6] border-2 border-[#f49bc0] text-[#c94e7d] font-bold text-sm">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#ff5c9d" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+              <span>tmaj.ah</span>
+            </a>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- MODAL ĐỌC TÂM THƯ -->
+    <div id="letterModal" class="hidden fixed inset-0 z-50 bg-[#522839]/45 flex items-center justify-center p-4">
+      <div class="w-full max-w-[360px] max-h-[82vh] bg-white rounded-[30px] border-[3px] border-[#ffc8dd] p-5 flex flex-col">
+        <div class="flex items-center justify-between border-b border-dashed border-[#ffd4e5] pb-2.5 mb-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#d45d8b]">Gửi riêng cho</p>
+            <h3 id="modalMemberName" class="font-bold text-[1.4rem] text-[#b83f6d]"></h3>
+          </div>
+          <span class="text-3xl">🎀</span>
+        </div>
+        <div id="modalLetterBody" class="pink-scroll flex-1 overflow-y-auto pr-2 text-[14.8px] leading-[1.8] font-semibold text-[#6b3b4e] whitespace-pre-line"></div>
+        <div class="mt-4 pt-3 border-t border-dashed border-[#ffd4e5] flex items-center justify-between">
+          <span class="text-xs font-bold text-[#b85a7d]">Từ: Minh Anh (Lãng) 💖</span>
+          <button id="btnNextToPage9" type="button" class="tap-btn px-5 py-2 rounded-full bg-[#d45d8b] hover:bg-[#c44a79] text-white font-bold text-sm">
+            Tiếp theo →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL XÁC NHẬN XÓA BẰNG EMAIL -->
+    <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-[#522839]/45 flex items-center justify-center p-4">
+      <div class="w-full max-w-[320px] bg-white rounded-3xl border-2 border-[#ffc8dd] p-4 space-y-3">
+        <h3 class="font-bold text-base text-[#c94e7d]">Xóa tâm thư của bạn</h3>
+        <p class="text-xs text-[#6b3b4e]">Nhập đúng email đã dùng để gửi tâm thư này mới xóa được nhé.</p>
+        <input id="deleteEmailInput" type="email" placeholder="email@example.com" class="w-full rounded-xl bg-[#fff7fa] border border-[#ffd4e5] px-3 py-2 text-xs font-semibold text-[#6b3b4e] focus:outline-none focus:border-[#d45d8b]" />
+        <p id="deleteErrorMsg" class="text-xs font-bold text-[#e0527c] min-h-[16px]"></p>
+        <div class="flex justify-end gap-2">
+          <button id="btnCancelDelete" type="button" class="tap-btn px-3.5 py-1.5 rounded-xl bg-[#fff0f6] text-[#c94e7d] text-xs font-bold">Hủy</button>
+          <button id="btnConfirmDelete" type="button" class="tap-btn px-3.5 py-1.5 rounded-xl bg-[#d45d8b] text-white text-xs font-bold">Xóa</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ===== TẠO TUYẾT RƠI NHẸ CHO TẤT CẢ CÁC TRANG =====
+    (function initSnow() {
+      const snowLayer = document.getElementById('snowLayer');
+      if (!snowLayer) return;
+      const glyphs = ['❄', '❅', '•', '⋆'];
+      const count = 24;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = glyphs[i % glyphs.length];
+        flake.style.left = Math.random() * 100 + '%';
+        flake.style.fontSize = (9 + Math.random() * 10) + 'px';
+        flake.style.animationDuration = (7 + Math.random() * 8) + 's';
+        flake.style.animationDelay = (-Math.random() * 12) + 's';
+        flake.style.setProperty('--snow-drift', (Math.random() * 44 - 22).toFixed(1) + 'px');
+        flake.style.setProperty('--snow-opacity', (0.45 + Math.random() * 0.45).toFixed(2));
+        snowLayer.appendChild(flake);
+      }
+    })();
+
+    const RAW_LETTERS = [
+      { name: "Thằn Lằn", content: "Xin chào Lằn, tui là Minh Anh đâyyy. Mặc dù tui chỉ mới vô và đồng hành với Lằn quà vài mùa giải, nhưng tui vẫn luôn cảnh thấy Lằn là một leader rất tốt và đáng iuu mặc dù công việc chồng chất và off mạng xã hội vì cuộc sống riêng, nhưng lằn luôn hỏi thăm Cloveris qua người khác, tui rất thích điểm này đóo, chúc Lằn có một cái giáng sinh thật vui vẻe😆 và chúc Lằn đỗ NV1 nhaaa, 17 tuổi phải làm gì😤 17 tuổi là phải bẻ gãy sững trâu đó nhaaa!!🫣🫣" },
+      { name: "Thanh Cảnh", content: "Xin chào Cảnh, toy là Minh Anh đây hehe🤭. Trước hết, chú Cảnh có một cái Giáng sinh thật an lành, ấm áp và thật nhiều niềm vui nhenn😣😣 tui chưa tiếp xúc nhiều với Cảnh, nhưng Cảnh gây cho tui một cái ấn tượng rất sâu sắc từ cái cách Cảnh nhẹ nhàng chỉ bảo mọi người, luôn cố gắng làm công việc leader của mình thật tốt dù đang bận học ý💯. mong Cảnh luôn giữ sức khoẻ, không để bị ốm để tiếp tục được với Cloveris và Cortis nhaaa chúc Cảnh đợt thi này đạt được kết quả thật tốt và đỗ NV1 nhaaa🎀 cố lên! cố lênn!!" },
+      { name: "Hngoc Pham", content: "Chào Ngọc nhá, tui là Minh Anh đâyyy, và Merry Christmas! Mong mọi điều tốt đẹp nhất sẽ đến với Ngọc iu nhaaa💃🏻💃🏻. Tui rất quý Ngọc từ cách nói chuyện tạo tiếng cười cho mọi người, đến những lúc an ủi người khác, Ngọc đều có thể làm đượccc🫶🏻. Giáng sinh rùi, phải giữ ấm thật tốt đó nhaaa, không được để bị cảm đâu đóo😡. Chúc Ngọc có thật nhiều niềm vui trong ngày hôm nayy, gần thi rùi nên mong Ngọc sẽ có được con điểm mơ ước nèe🥳" },
+      { name: "Người Tình Của Nắng", content: "Chào Nắng nhaa, Minh Anh đâyy, mong Nắng noel này cười nhiều hơn, lo ít hơn và nhận được quà nhiều hơnnn🌞. Minh Anh thật sự rất quý Nắng đó, Nắng là một kiểm duyệt viên cực kì tốt luonn🫰🏻🫰🏻, tui ấn tượng bởi cách nói chuyện siêu nhẹ nhàng và đáng yêu của Nắng luôn áaa. Giáng sinh đến rùi, đừng để mình bị cảm lạnh nhaaa🤕, uống đủ nước, ăn đủ no và ngủ đủ giấc để chuẩn bị cho thi cuối kì nhaaa, và…. nhớ phải đạt được mưa điểm 10 đóo👏🏻" },
+      { name: "Ngoc Anh (sean)", content: "Chào Ánh nhen, tui là Minh Anh đâyy. Lời đầu tiên Minh Anh muốn nói đó chính là…😪 Chúc Ánh có một cái Giáng sinh vui vẻ, nhận thật nhiều quà xinh nhenn!!👾👾 Ánh ơi, tui thích cách nói chuyện tạo tiếng cười của Ánh lắm luônn, Ánh luôn lắng nghe tất cả mọi người luôn cơ🙌🏻 quá tuyệt!! Noel rùi, Ánh nhớ giữ ấm, không để mình phải bị cảm để còn chiến đấu với thi cuối kì nữa chứuu!! Cố lên!!💋💋" },
+      { name: "Ngọc Quỳnh", content: "Chào Quỳnh nhaa, tui là Minh Anh đâyy🫂. Đầu tiên, Minh Anh muốn chúc Quỳnh có một mùa đông dịu dàng và một Noel trọn vẹn… Mong giáng sinh nhẹ nhàng với bé nhà thuiii💖. Tui bị ấn tượng Quỳnh vì Quỳnh nói chuyện rất trưởng thành, tư duy giải quyết vấn đề rất tốt luônnn💞 Và vì noel nằm trong kì thi nên Minh Anh chúc Quỳnh có một kì thi thật suôn sẻ và trọn vẹn nhaaa🥳 mùa này dễ cảm lắm nên đừng để mình bị cảm nha cục dàng ơiii, tui hong muốn thấy cảnh cục dàng phải dô viện nữa đâuu😭😭😭" },
+      { name: "Trang Linh", content: "Chào Linh nhé, Minh Anh đâyyy😙 Giáng sinh đến rồi, chúc Linh một mùa Noel thật an lành, ấm áp và nhận được nhiều quà xinh nha 😻. Ấn tượng nhất ở Linh là cái tên Ấn Độ đóo, mà đã thế lại còn học siêu giỏi nữa 👏🏻. Dạo này trời dễ lạnh nên Linh nhớ ăn no ngủ đủ giấc, giữ ấm kỹ vào đừng để bị cảm nhé🤕. Qua Noel là thi rồi, tui chúc Linh ôn bài thật mượt và làm bài thi đạt điểm cao thật đỉnh luôn nha!" },
+      { name: "Nguyễn Ngân Hà", content: "Chào Hà nhé, Minh Anh đâyyy🫪 Giáng sinh đến rồi, tui chúc Hà một mùa Noel thật an lành, ấm áp và ngập tràn niềm vui nha 🤭. Dù tui với Hà chưa có dịp nhắn với nhau nhiều, nhưng tui vẫn rất quý Hà và mong sớm có cơ hội trò chuyện cùng Hà nhiều hơn ✨. Dạo này trời dễ lạnh nên Hà nhớ ăn no ngủ đủ giấc, giữ ấm kỹ vào đừng để bị cảm nhé 😵‍💫. Qua Noel là thi rồi, tui chúc Hà ôn bài thật suôn sẻ, vào phòng thi tự tin và rinh về điểm cao thật đỉnh luôn nha!" },
+      { name: "Thu Thaoo", content: "Chào Thảo nhé, Minh Anh đâyyy! 🎅 Tuy tui với Thảo trước giờ chưa có dịp nhắn tin trò chuyện với nhau nhiều, nhưng nhân dịp Noel về tui vẫn muốn gửi đến Thảo một lời chúc thật bình an và rạng rỡ ✨. Mong là thời tiết se lạnh cuối năm sẽ đối xử thật dịu dàng với Thảo, nhớ chú ý ăn uống đầy đủ, ngủ sớm và mặc ấm để không bị ốm nha ☕. Hết Giáng sinh là bước vào kỳ thi rồi, tui chúc Thảo giữ vững tinh thần thật tốt, học đâu nhớ đó và bứt phá thật ngoạn mục trong các bài thi sắp tới nha!" },
+      { name: "Ahn Phuong", content: "Chào Phương Anh nhé, Minh Anh đâyyy! 🐱 Giáng sinh đến rồi, tui gửi chút không khí Noel ấm áp đến Phương Anh nha ✨. Phải công nhận là tui siêu ấn tượng với Phương Anh luôn vì vừa hài hước, lúc nào cũng mang lại tiếng cười, lại vừa cực kỳ siêng năng chăm chỉ nữa chứ 👏. Trời cuối năm dễ trở lạnh nên Phương Anh nhớ ăn no, ngủ đủ giấc và giữ ấm cẩn thận đừng để bị cảm nhé 🙈. Và sau noel là tới kỳ thi rồi, tui chúc Phương Anh với sự siêng năng vốn có sẽ ôn bài đâu trúng đó, vào phòng thi tự tin hết nấc và rinh về điểm số thật cao nha!" },
+      { name: "Trinh Pờ", content: "Chào Pờ nhé, Minh Anh đâyyy! 🙈 Giáng sinh đến rồi, tui chúc Pờ một mùa Noel thật an lành, ấm áp và nhận được nhiều quà xinh nha 👑. Tui siêu ấn tượng với Pờ luôn vì tuy nhỏ tuổi nhưng vẽ rất đẹp, nét vẽ cuốn cực kỳ, mà đã thế lại còn rất lễ phép và ngoan ngoãn nữa chứ 🙇🏻‍♀️🙇🏻‍♀️. Dạo này trời dễ trở lạnh nên Pờ nhớ ăn no, ngủ đủ giấc và mặc ấm kỹ vào để không bị cảm nhé 💁🏻‍♀️💁🏻‍♀️. Xong Noel là tới kỳ thi rồi, tui chúc Pờ ôn bài thật suôn sẻ, vào phòng thi tự tin và làm bài đạt điểm cao thật đỉnh luôn nha!" },
+      { name: "Trần Thị Minh Ngọc", content: "Chào Ngọc nhé, Minh Anh đâyyy! ❄️ Có thể trước giờ tui với Ngọc chưa tiếp xúc nhiều, nhưng mùa lễ hội cuối năm đã gõ cửa rồi nên tui vẫn muốn gửi tặng Ngọc một lời chúc Noel thật trọn vẹn và ấm lòng 🧚‍♂️. Thời tiết dạo này hay trở gió lạnh bất chợt, Ngọc nhớ giữ gìn sức khỏe, ăn uống đủ chất, ngủ đúng giờ và khoác thêm áo ấm khi ra ngoài nhé 🙆🏼‍♀️. Ngay sau Giáng sinh là bước vào kỳ thi căng thẳng rồi, tui chúc Ngọc ôn tập thật nhẹ nhàng mà hiệu quả, giữ được tâm lý vững vàng và gặt hái kết quả thật rực rỡ nha ✨." },
+      { name: "Lan Anhh", content: "Xin chào Lan Anhhh, tui là Minh Anh đâyyy👨🏻‍🍼. Đầu tiên, Minh Anh xin gửi một chút không khí noel đến với Lan Anh nèe, mong ngày thật đẹp này sẽ thật dịu dàng với Lan Anh nhaaa. Em ấn tượng với chị bởi vì chị như một người chị gái mà em yêu thương luôn đóo🙆🏼‍♀️🙆🏼‍♀️ chị rất giỏi luôn nên đừng suy nghĩ quá tiêu cực nữa nhaaa😥 trời này dễ bị cảm lắmmm, phải giữ ấm và ăn no ngủ đủ nhaaa, mong hoom nào Lan Anh cũng sẽ thật vui vẻ và hạnh phúc ạaa💖" },
+      { name: "Nguyễn Phương Thảo", content: "Xin chào Thảo, Minh Anh đâyyy. Đầu tiên, Minh Anh chúc chị Thảo có một ngày giáng sinh thật vui vẻ và hạnh phúc nhaaa💖💖. Em ấn tượng với chị vì chị có thể tạo ra web và chu toàn với web để mọi người có một trải nghiệm thật tốtt, và chị còn là một người mà em đã coi như chị gái em lun ròi đóo!!🙈🙈. Đông rùi nên phải giữ ấm thiệt tốt ạa, ăn no ngủ đủ để không phải bị ốm nhaaa, sắp thi rùi nên em cũng chúc chị Thảo có một kì thi thật suôn sẻ và may mắn nhaaa🥳🥳" },
+      { name: "Tuong Anh Kao", content: "Chào Tường Anh nhaaa, Minh Anh nèe😙. Trước tiên, chúc Tường Anh có một cái giáng sinh rực rỡ và đáng yêu nhaaa. Ấn tượng với em đó là em rất lễ phép luôn áa, em còn giỏi nữaaa, chị mong giáng sinh này hãy nhẹ nhàng với một cô bé mới lớp 6 này thui nháaa😣😣. Đông sang thật rồiii, giữ ấm cho bản thân nè, ăn no ngủ đủ nè, và sắp thi rùiii, Tường Anh phải ráng thi thật tốt đó nhaaa😬" },
+      { name: "Hoàng Ngân Ng", content: "Chào Ngân nhé, Minh Anh đâyyy! 😽 Dù tụi mình ít có dịp tiếp xúc, nhưng không khí Giáng sinh đang tràn ngập khắp nơi rồi nên tui cũng muốn gửi gắm chút niềm vui cuối năm đến với Ngân 🫶🏻. Trời mùa này hay lạnh về sáng và tối, Ngân nhớ tự chăm sóc bản thân thật tốt, ăn no bụng, ngủ đủ giấc và quàng khăn ấm áp để không bị cảm lạnh nha 🙌🏻🙌🏻. Ngay sau Noel là tới kỳ thi rồi, tui chúc Ngân học bài nhanh thuộc, giữ cái đầu thật tỉnh táo và hoàn thành mọi bài thi một cách xuất sắc nhất nhé 💯." },
+      { name: "Thuy Linh", content: "Chào Linh nhé, Minh Anh đâyyy! 🎀 Mùa đông lại về cùng những bản nhạc Giáng sinh rộn ràng, tui muốn gửi riêng đến Linh một lời chúc thật ngọt ngào và ấm áp 🎄. Tui luôn thấy Linh siêu đáng yêu, lại còn có một trái tim ấm áp vì lúc nào cũng sẵn sàng lắng nghe mọi người xung quanh — ở cạnh Linh lúc nào cũng thấy dễ chịu lắm luôn ✨. Thời tiết cuối năm thất thường dễ lạnh, Linh nhớ chăm chút cho bản thân hơn một chút, ăn đủ bữa, ngủ thật ngon và mặc áo dày khi ra đường để khỏi bị cảm nhé ☕. Vừa qua Noel là tới kỳ thi rồi, tui chúc Linh ôn bài thật thong thả mà vẫn trúng tủ, làm bài thật tự tin và đạt được điểm số ưng ý nhất nha!" },
+      { name: "Trần Dung", content: "Chào Dung nhé, Minh Anh đâyyy! 🕯️ Giữa không khí se lạnh của những ngày cận kề Giáng sinh, dù tui với Dung chưa có quá nhiều dịp tiếp xúc hay trò chuyện, tui vẫn muốn gửi đến Dung một lời chúc thật nhẹ nhàng và chân thành 🫰🏻. Mấy hôm nay trời hay trở gió lạnh, Dung nhớ tự nhắc mình ăn uống đầy đủ, ngủ sớm giữ sức và mặc thêm áo khoác ấm để không bị cảm nhé 👉🏻👈🏻. Xong đêm Noel là bước thẳng vào kỳ thi rồi, tui chúc Dung ôn bài thật nhẹ đầu, vào phòng thi gặp toàn câu tủ và chinh phục trọn vẹn những điểm số thật cao nha 🍀" },
+      { name: "Phương Linh", content: "Chào Linh nhé, Minh Anh đâyyy! 💪🏻 Tuy tui với Linh ít khi tiếp xúc trực tiếp, nhưng nhân dịp phố phường bắt đầu lên đèn đón Noel, tui vẫn muốn gửi tặng Linh một chút năng lượng tích cực cho những ngày cuối năm 💋💋. Thời tiết dạo này chuyển mùa dễ làm mình mệt, Linh nhớ ưu tiên sức khỏe, ăn nóng uống ấm, ngủ đủ giấc và khoác áo cẩn thận khi ra ngoài nha 🫀. Ngay sau lễ là tới kỳ thi rồi, tui chúc Linh giữ được nhịp học thật ổn định, làm bài mạch lạc và vượt qua mọi môn thi thật xuất sắc nhất nhé 💯." },
+      { name: "Ngthii HNhungg", content: "Chào HNhungg nhé, Minh Anh đâyyy! 🎄 Dù tui với HNhungg ít có dịp tiếp xúc, nhưng mùa Noel gõ cửa rồi nên tui vẫn muốn gửi chút ấm áp đến bạn 🎁. Trời cuối năm dễ trở gió lạnh, HNhungg nhớ ăn uống đầy đủ, ngủ đủ giấc và giữ ấm kỹ đừng để cảm nhé 🧣. Xong lễ là tới kỳ thi rồi, chúc HNhungg ôn bài thật mượt và đạt điểm cao thật đỉnh nha ✨!" },
+      { name: "Vũ Hằng", content: "Chào Hằng nhé, Minh Anh đâyyy! ❄️ Tuy tui với Hằng chưa có nhiều cơ hội trò chuyện, nhưng nhân dịp Giáng sinh tui chúc Hằng luôn rạng rỡ và bình an nha 🎄. Dạo này trời dễ lạnh nên Hằng nhớ ăn no, ngủ sớm giữ sức và mặc thêm áo ấm nha ☕. Qua Noel là thi rồi, chúc Hằng vào phòng thi tự tin hết nấc và làm bài thật xuất sắc nhé 💯!" },
+      { name: "Ngoc Thao", content: "Chào Thảo nhé, Minh Anh đâyyy! 🔔 Tụi mình ít tiếp xúc nhưng không khí lễ hội rộn ràng quá nên tui gửi tặng Thảo lời chúc Noel thật ngọt ngào 🎁. Thời tiết se lạnh rồi, Thảo nhớ chăm sóc bản thân, ăn nóng uống ấm để không bị ốm nha 🧤. Ngay sau Giáng sinh là thi, chúc Thảo học đâu nhớ đó và rinh về thật nhiều điểm 10 nha 🍀!" },
+      { name: "Lan Phan", content: "Chào Lan nhen, MInh Anh đâyyy💖. Đầu tiên, Minh Anh chúc Lan có một chiếc giáng sinh thật vui vẻ và tràn ngập tiếng cười nha🧚‍♂️🧚‍♂️. Minh Anh ấn tượng Lan luôn, tại vì Lan đáng yêu này, chịu chi và còn giỏi nữa🙌🏻🙌🏻. Đông sang rùi á, Lan nhớ giữ ấm cơ thể, ăn no ngủ đủ để không bị bệnh nhaaa. Chúc Lan có một kì thi thật suôn sẻ và nhận được điểm tốt nhennn🫶🏻🫶🏻🫶🏻" },
+      { name: "Quỳnh Hương", content: "Chào Hương nhé, Minh Anh đâyyy! 🦌 Có thể trước giờ tui với Hương chưa nói chuyện nhiều, nhưng Noel này tui vẫn mong mọi điều may mắn nhất sẽ đến với Hương 🎄. Trời dạo này hay lạnh bất chợt, Hương nhớ ăn đủ bữa, ngủ ngon và quàng khăn kỹ vào nhé 🧣. Qua lễ là bước vào kỳ thi rồi, chúc Hương ôn tập nhẹ đầu và bứt phá thật ngoạn mục nha ✨!" },
+      { name: "Yếnn Thơơ", content: "Chào Yến Thơ nhé, Minh Anh đâyyy! 🕯️ Dù tụi mình ít có dịp gặp gỡ, tui vẫn muốn gửi đến Yến Thơ một mùa Giáng sinh thật dịu dàng và ngập tràn tiếng cười 🎁. Nhớ giữ ấm cơ thể, ăn no ngủ đủ vì trời cuối năm rất dễ làm mình bị cảm nha ☕. Hết Noel là thi rồi, chúc Yến Thơ bình tĩnh, gặp toàn câu tủ và đạt kết quả ưng ý nhất nhé 💯!" },
+      { name: "Yatori Yuu", content: "Chào Yu nhaa, Minh Anh đâyyy🫰🏻. Đầu tiên, Minh anh chúc Yu có một cái giáng sinh thật nhẹ nhàng và an lành nhaaa🙆🏼‍♀️🙆🏼‍♀️. Dù không nhắn gì nhiều với Yu, nhưng tui khá ấn tượng về độ chịu chi của Yu luôn đóo💋💋. Noel rùi nên nhớ giữ ấm cơ thể, ăn no ngủ đủ để không bị bệnh nhaa💪🏻💪🏻. Chúc Yu có một kì thi thật tốt và đạt được thành tính tốt nhaa💯💯" },
+      { name: "Trương Hà Ah", content: "Chào Hà Anh nhaa, Minh Anh đâyyy😽😽. Chúc Hà Anh có một đêm Giáng sinh an lànhh, mong hôm nay sẽ thật nhẹ nhàng với Hà Anh của tui nhaaa🫀🫀. Ấn tượng của tui về Hà Anh là rất đáng yêu luôn áa, Hà Anh để lại cho tui một cái gì đó khá là khó để diễn tả bằng lời luôn (xin phép nói tiếng yêu😏). Đang ở mùa đông nên Hà Anh nhớ giữ ấm, ăn no ngủ đủ để không bị bệnh nhaaa. Chúc Hà Anh có một kì thi thật tốt đẹp ạaa💯" },
+      { name: "Thùy Ngân", content: "Chào Ngân nhé, Minh Anh đâyyy! 🎄 Giữa những ngày phố phường lên đèn đón lễ, dù ít tiếp xúc nhưng tui vẫn chúc Thùy Ngân có một đêm Noel thật an lành và ấm lòng ✨. Thời tiết mùa này dễ lạnh về tối, Ngân nhớ mặc áo dày và nghỉ ngơi đầy đủ nhé 🧥. Sau lễ là thi rồi, chúc Ngân giữ tinh thần thật vững và chinh phục trọn vẹn kỳ thi nha 🍀!" },
+      { name: "Qquyen Nek", content: "Chào Quyên nhé, Minh Anh đâyyy! 🎅 Tuy tui với Quyên chưa tiếp xúc nhiều, nhưng Giáng sinh đến rồi nên tui gửi đến Quyên thật nhiều niềm vui và quà xinh nha 🎁. Trời dạo này se lạnh rồi, Quyên nhớ ăn uống đủ chất, ngủ đúng giờ và giữ ấm đừng để cảm nhé 🧣. Xong Noel là thi, chúc Quyên làm bài mạch lạc và đạt điểm số cao ngất ngưởng luôn nha ✨!" },
+      { name: "Ngoc Anh (tin)", content: "Chào Ánh nhé, Minh Anh đâyyy! 🎀 Tuy tui với Ánh không nhắn tin nhiều, nhưng mỗi lần có dịp trò chuyện tui đều thấy Ánh siêu dễ thương, nói chuyện nhẹ nhàng mà nghe là muốn cười theo luôn ✨. Giáng sinh đến rồi, tui chúc Ánh một mùa Noel thật ngọt ngào, ấm áp và ngập tràn quà xinh nha 🎁. Trời cuối năm dễ trở lạnh nên Ánh nhớ ăn no, ngủ đủ giấc và giữ ấm kỹ đừng để cảm nhé 🧣☕. Xong Noel là tới kỳ thi rồi, tui chúc Ánh ôn bài thật êm, vào phòng thi tự tin và đạt điểm số cao thật đỉnh nha!" },
+      { name: "Thùy Nhy", content: "Chào Thùy Nhy nhé, Minh Anh đâyyy! 🎀 Dù tụi mình ít có cơ hội trò chuyện, tui vẫn muốn chúc Thùy Nhy một mùa Noel thật dễ thương và nhiều kỷ niệm đẹp 🎄. Mấy hôm nay trời hay trở gió, Nhy nhớ tự chăm mình, ăn no ngủ kỹ và khoác áo ấm khi ra ngoài nha ☕. Qua lễ là tới kỳ thi rồi, chúc Nhy ôn bài thong thả mà vẫn đạt kết quả rực rỡ nhé 💯!" },
+      { name: "Hồng Phúc", content: "Chào Phúc nhé, Minh Anh đâyyy! ❄️ Tui với Phúc trước giờ chưa tiếp xúc nhiều, nhưng nhân dịp cuối năm tui chúc Phúc đón một Giáng sinh thật bình yên và hạnh phúc 🎁. Dạo này trời dễ lạnh, Phúc nhớ chú ý sức khỏe, ăn uống đầy đủ và ngủ sớm giữ sức nha 🧤. Hết Noel là bước vào phòng thi rồi, chúc Phúc tự tin và gặt hái thật nhiều điểm cao nhé 🍀!" },
+      { name: "Nguyễn Lành", content: "Chào Lành nhé, Minh Anh đâyyy! 🔔 Không khí Noel tràn ngập khắp nơi rồi, tuy ít tiếp xúc nhưng tui vẫn gửi lời chúc an lành và may mắn nhất đến Lành 🎄. Trời mùa này dễ cảm lắm, Lành nhớ mặc ấm, ăn no bụng và ngủ đủ giấc nhé 🧣. Ngay sau lễ là thi rồi, chúc Lành ôn tập hiệu quả và vượt qua mọi môn thi thật nhẹ nhàng nha ✨!" },
+      { name: "Nguyễn Minh Hồng", content: "Chào Hồng nhé, Minh Anh đâyyy! 🦌 Dù tụi mình chưa có dịp trò chuyện nhiều, tui vẫn mong Minh Hồng có một mùa lễ hội cuối năm thật rạng rỡ và ấm áp 🎁. Thời tiết đang trở lạnh dần, Hồng nhớ giữ ấm kỹ, ăn uống điều độ để luôn khỏe mạnh nha ☕. Xong Noel là thi rồi, chúc Hồng giữ phong độ thật tốt và đạt điểm số thật đỉnh nhé 💯!" },
+      { name: "Đoàn Vũ Vân Hà", content: "Chào Vân Hà nhé, Minh Anh đâyyy! 🕯️ Có thể tui với Hà ít tiếp xúc, nhưng Giáng sinh về rồi nên tui muốn gửi tặng Hà một chút năng lượng tích cực cho cuối năm 🎄. Trời lạnh rồi nên Hà nhớ ăn no, ngủ đủ giấc và đừng để bị cảm nhé 🧥. Qua Noel là kỳ thi gõ cửa, chúc Hà ôn đâu trúng đó và làm bài thật xuất sắc nha!" },
+      { name: "Hoàng Trà", content: "Chào Trà nhé, Minh Anh đâyyy! 🎄 Tuy tui với Trà chưa gặp gỡ hay nói chuyện nhiều, nhưng Noel này tui chúc Trà luôn vui vẻ, bình an và nhận được nhiều quà xinh 🎁. Thời tiết dạo này thất thường dễ lạnh, Trà nhớ quàng khăn ấm và ăn ngủ đủ giấc nha 🧣. Hết lễ là thi rồi, chúc Trà tỉnh táo, tự tin và rinh điểm cao về tay nhé ✨!" },
+      { name: "Thuyy Chi", content: "Chào Chi nhaa, Minh Anh đâyy💃🏻. Gửi Chi một chút gió mùa đông và tiếng cười an lành nèee🙋🏻‍♀️🙋🏻‍♀️. Tui khá ấn tượng với Chi về việc Chi rất siêng luôn áa, nói chuyện cũng dễ thương nữaa. Trời trở lạnh rùi, Chi nhớ mặc đủ ấm nhaaa, ăn no ngủ đủ để hong bị bệnh nèe. Chúc Chi có một kì thi thật tốt đẹp nhaaa!! phải được mưa đểm cao đóoo👑👑" },
+      { name: "Mỹ Duyên", content: "Chào Duyên nhé, Minh Anh đâyyy! 🎅 Dù tụi mình ít khi tiếp xúc, tui vẫn muốn gửi đến Mỹ Duyên lời chúc Giáng sinh thật ngọt ngào và trọn vẹn 🎄. Trời cuối năm se lạnh rồi, Duyên nhớ ăn uống đủ chất, ngủ sớm và mặc ấm để khỏi ốm nhé ☕. Sau Noel là tới kỳ thi, chúc Duyên học nhanh nhớ lâu và chinh phục thật tốt các bài thi nha 💯!" },
+      { name: "Quỳnh Như", content: "Chào Như nhé, Minh Anh đâyyy! 🎀 Tui với Quỳnh Như ít có dịp trò chuyện, nhưng nhân dịp Noel tui chúc Như đón một mùa đông thật dịu dàng và ngập tràn niềm vui 🎁. Dạo này trời hay trở lạnh, Như nhớ giữ ấm cẩn thận, ăn no ngủ kỹ nhé 🧤. Ngay sau lễ là thi rồi, chúc Như làm bài trơn tru và đạt kết quả vượt mong đợi nha 🍀!" },
+      { name: "Thanh Tuệ", content: "Chào Tuệ nhaaa, Minh Anh đâyyy🧚‍♂️. Minh Anh chúc Tuệ có một cái giáng sinh thật đáng yêu và an lành nhaaa😆. Tuy không nhắn nhiều với Tuệ, nhưng tui khá ấn tượng cách nói chuyện của Tuệ lun á🥹🥹 cảm giác nói chuyện với Tuệ rất chữa lành luônn. Trời đông này dễ bệnh lắm, Tuệ nhớ ăn no ngủ đủ bà giữ ấm cho bản thân nhaaa. Chúc Tuệ thi thật tốt và điểm phải chót vót luôn nhaaa🍀🍀" },
+      { name: "Tran Mi", content: "Oh hello habibi, Minh Anh đâyy🙆🏼‍♀️🙆🏼‍♀️. Chúc Mi có cái giáng sinh thật vui vẻ bên Ấn Độ nhaaa, phải thật hạnh phúc đóo🙌🏻🙌🏻. Minh Anh ấn tượng với Mi vì Mi nói chuyện rất hài và chọc Mi rất vui 😍😍 Mi còn là người sống rất tình cảm nữa chứuu. Trời này dễ bị bệnh lắm đó nha, Mi ở nhà nhớ giữ ấm cơ thể, ăn no ngủ đủ để có sức khoẻ nhaaa🫰🏻🫰🏻. Chúc Mi có một kì thi thật suôn sẻ và đạt được thành tích phải cao đó nhaaa💪🏻💪🏻" },
+      { name: "Lê Thảo Linh", content: "Chào Thảo Linh nhé, Minh Anh đâyyy! ❄️ Dù tụi mình chưa tiếp xúc nhiều, tui vẫn chúc Thảo Linh có một đêm Giáng sinh thật ấm áp và nhiều điều may mắn 🎄. Nhớ ăn nóng uống ấm, ngủ đủ giấc và khoác áo dày khi ra đường nhé 🧣. Xong Noel là thi rồi, chúc Linh giữ tâm lý thoải mái và đạt điểm thật cao trong kỳ thi sắp tới nha ✨!" },
+      { name: "Nguyễn Giang", content: "Chào Giang nhé, Minh Anh đâyyy! 🔔 Tụi mình ít có dịp nói chuyện, nhưng không khí Giáng sinh đang đến rất gần rồi nên tui gửi chút hơi ấm mùa lễ hội đến Giang 🎁. Trời dạo này dễ lạnh, Giang nhớ chăm sóc bản thân thật tốt, ăn no ngủ đủ nha ☕. Qua lễ là thi rồi, chúc Giang ôn bài suôn sẻ và bứt phá thật ấn tượng nhé 💯!" },
+      { name: "Diễm Quỳnh Nguyễn", content: "Chào Diễm Quỳnh nhé, Minh Anh đâyyy! 🦌 Tuy ít tiếp xúc nhưng tui vẫn muốn gửi đến Quỳnh lời chúc Giáng sinh an lành, rạng rỡ và thật nhiều tiếng cười 🎄. Thời tiết cuối năm rất dễ bị cảm, Quỳnh nhớ mặc ấm và nghỉ ngơi đầy đủ nhé 🧥. Hết Noel là bước vào kỳ thi rồi, chúc Quỳnh bình tĩnh, tự tin và gặt hái điểm cao nha 🍀!" },
+      { name: "Linh Chi", content: "Chào Linh Chi nhé, Minh Anh đâyyy! 🕯️ Dù tụi mình chưa có nhiều cơ hội trò chuyện, tui vẫn chúc Chi một mùa Giáng sinh thật bình yên và nhận được nhiều yêu thương 🎁. Trời đang trở lạnh, Chi nhớ ăn đủ bữa, ngủ sớm và giữ ấm kỹ vào nhé 🧣. Sau Noel là thi rồi, chúc Chi ôn tập nhẹ nhàng mà vẫn rinh về điểm số thật đỉnh nha ✨!" },
+      { name: "Lê Ngọc Ánh", content: "Chào Ngọc Ánh nhé, Minh Anh đâyyy! 🕯️ Dù tụi mình chưa có dịp nói chuyện nhiều, tui vẫn chúc Ánh có một mùa Giáng sinh thật bình yên, rạng rỡ và ấm áp 🎁. Thời tiết cuối năm rất dễ cảm lạnh, Ánh nhớ mặc ấm và ăn ngủ điều độ nhé ☕. Hết Noel là bước vào kỳ thi, chúc Ánh làm bài suôn sẻ và đạt kết quả thật xuất sắc nha 💯!" },
+      { name: "Bùì Linh", content: "Chào Bùi Linh nhé, Minh Anh đâyyy! 🎄 Tuy tui với Linh ít tiếp xúc, nhưng nhân dịp Noel gõ cửa tui muốn chúc Linh thật nhiều sức khỏe và niềm vui 🎁. Dạo này trời hay lạnh bất chợt, Linh nhớ ăn no, ngủ đủ và đừng để cảm lạnh nha ☕. Qua lễ là thi rồi, chúc Linh vào phòng thi gặp toàn câu tủ và làm bài thật xuất sắc nhé 💯!" },
+      { name: "My Trần", content: "Chào My nhé, Minh Anh đâyyy! 🎄 Giáng sinh đến rồi, tui gửi chút không khí Noel ấm áp đến My nha 🥰. Tui ấn tượng với My cực kỳ vì vừa hài hước, pha trò lúc nào cũng duyên, lại vừa giỏi nữa chứ ✨. Trời cuối năm dễ trở lạnh nên My nhớ ăn no, ngủ đủ giấc và giữ ấm kỹ đừng để cảm nhé 😕😕. Xong Noel là tới kỳ thi rồi, với sự giỏi giang sẵn có tui tin My sẽ ôn bài đâu trúng đó, vào phòng thi tự tin và rinh về điểm số thật đỉnh nha!" },
+      { name: "Mạnh Tiến", content: "Chào Tiến nhé, Minh Anh đâyyy! 🎅 Dù tụi mình ít có dịp tiếp xúc, tui vẫn gửi lời chúc Giáng sinh thật vui vẻ, ấm áp và nhiều may mắn đến Tiến 🎄. Trời mùa này dễ lạnh, Tiến nhớ ăn uống đầy đủ, ngủ đúng giờ và mặc ấm khi ra ngoài nhé 🧤. Ngay sau Noel là thi rồi, chúc Tiến ôn bài thật mượt và đạt điểm cao chót vót nha 🍀!" },
+      { name: "Pham Gia Han", content: "Chào Hân nhaaa, Minh Anh nèe👾👾. Mong Hân có một đêm giáng sinh an lành, mong hôm nay sẽ thật êm dịu với Hân. Tui ấn tượng ở Hân bởi vì Hân rất hiền luôn áaa😳, lần đầu thấy Hân là tui nghĩ ngay đến con Thiên Nga luônnn, vừa dịu dàng vừa có tính nữ cao😽😽. Trời này Hân nhớ phải giữ ấm cơ thể, ăn no ngủ đủ để không bị bệnh nhaaa🤧🤧. Chúc Hân thi được như ý và phải thật suôn sẻ nhaa🙌🏻🙌🏻" },
+      { name: "Khanhs Lihnn", content: "Chào chị Linh nhaa, Minh Anh nèee😳😳 Dù tụi mình chưa có dịp gặp nhau nhiều, nhưng em bị ấn tượng mạnh bởi cách nói chuyện của chị Linh lắm luôn - vừa cuốn, vừa có duyên mà nghe xong là nhớ hoài ✨. Mùa Giáng sinh về rồi, em chúc chị Linh một đêm Noel thật an yên, rạng rỡ và đón nhận thật nhiều niềm vui bất ngờ 🎁. Thời tiết cuối năm hay trở gió lạnh, chị nhớ ăn uống đầy đủ, ngủ sớm giữ sức và khoác thêm áo ấm để không bị cảm nhé 🤒. Vừa qua Noel là bước vào kỳ thi rồi, tui chúc chị Linh giữ vững phong độ, làm bài mạch lạc và chinh phục trọn vẹn điểm số cao nhất nha 🍀☃️." },
+      { name: "Sữa Chuốii", content: "Chào Sữa Chuốii nhé, Minh Anh đâyyy! 🎀 Có thể tui với bạn chưa trò chuyện nhiều, nhưng Noel đến rồi nên tui chúc Sữa Chuốii một mùa lễ hội siêu đáng yêu và ấm lòng 🎁. Trời cuối năm se lạnh lắm, nhớ ăn no, ngủ kỹ và giữ ấm đừng để cảm nhé 🧣. Hết lễ là thi rồi, chúc Sữa Chuốii học đâu trúng đó và điểm số rực rỡ nha ✨!" },
+      { name: "Nguyễn Như", content: "Chào Như nhé, Minh Anh đâyyy! ❄️ Dù tụi mình ít có cơ hội gặp gỡ, tui vẫn chúc Nguyễn Như đón một Giáng sinh thật nhẹ nhàng và ngập tràn quà xinh 🎄. Thời tiết dạo này dễ ốm, Như nhớ giữ ấm cổ, ăn uống đủ chất và ngủ sớm nha ☕. Xong Noel là tới kỳ thi rồi, chúc Như giữ tinh thần thật tốt và hoàn thành bài thi thật đỉnh nhé 💯!" },
+      { name: "Dao Thuy Chi", content: "Chào Thùy Chi nhé, Minh Anh đâyyy! 🔔 Tuy tui với Chi chưa tiếp xúc nhiều, nhưng mùa Noel này tui vẫn mong mọi điều tốt đẹp nhất sẽ ghé thăm Chi 🎁. Trời lạnh rồi, Chi nhớ ăn no bụng, ngủ đủ giấc và khoác thêm áo ấm nhé 🧥. Qua lễ là thi rồi, chúc Chi tự tin, tỉnh táo và đạt được kết quả thi thật ưng ý nha 🍀!" },
+      { name: "Haa Anh", content: "Chào Haa Anh nhé, Minh Anh đâyyy! 🦌 Tụi mình ít khi tiếp xúc, nhưng không khí Giáng sinh rộn ràng quá nên tui gửi chút niềm vui cuối năm đến Haa Anh 🎄. Dạo này trời dễ trở gió lạnh, nhớ ăn nóng uống ấm và nghỉ ngơi đầy đủ nha 🧣. Ngay sau Noel là thi rồi, chúc Haa Anh ôn tập hiệu quả và bứt phá điểm cao thật ngoạn mục nhé ✨!" },
+      { name: "Thảo Vy", content: "Chào Thảo Vy nhé, Minh Anh đâyyy! 🎄 Tuy tui với Vy ít tiếp xúc, nhưng Noel về rồi nên tui muốn gửi đến Vy một lời chúc thật ngọt ngào và may mắn 🎁. Trời dạo này hay lạnh về tối, Vy nhớ giữ ấm cơ thể, ăn no và ngủ đủ giấc nha 🧤. Sau lễ là thi rồi, chúc Vy học nhanh nhớ lâu và chinh phục trọn vẹn kỳ thi nhé 🍀!" },
+      { name: "Tr Phuong Anh", content: "Chào Phương Anh nhé, Minh Anh đâyyy! 🎅 Dù tụi mình ít có dịp trò chuyện, tui vẫn chúc Phương Anh một mùa Giáng sinh an lành và tràn ngập tiếng cười 🎄. Nhớ chú ý sức khỏe vì trời cuối năm dễ lạnh, ăn no ngủ sớm và mặc ấm nha 🧣. Qua Noel là thi rồi, chúc Phương Anh ôn bài thật vững và rinh về thật nhiều điểm cao nhé ✨!" },
+      { name: "Trần Mai", content: "Chào Mai nhé, Minh Anh đâyyy! ❄️ Tuy tụi mình ít khi gặp gỡ, nhưng nhân dịp cuối năm tui chúc Mai đón một Giáng sinh thật trọn vẹn và bình yên 🎄. Trời dạo này se lạnh rồi, Mai nhớ ăn no, ngủ đủ giấc và khoác áo ấm khi ra ngoài nha 🧥. Xong Noel là tới kỳ thi rồi, chúc Mai ôn bài thong thả mà kết quả vẫn thật rực rỡ nhé 🍀!" },
+      { name: "Vy Oanh", content: "Chào Vy Oanh nhé, Minh Anh đâyyy! 🔔 Dù tụi mình chưa tiếp xúc nhiều, nhưng không khí Noel đang về nên tui muốn chúc Oanh thật nhiều sức khỏe và hạnh phúc 🎁. Thời tiết cuối năm dễ làm mình mệt, Oanh nhớ ăn nóng uống ấm, ngủ sớm giữ sức nha 🧣. Ngay sau lễ là thi rồi, chúc Oanh làm bài thật mạch lạc và đạt điểm cao thật đỉnh nhé ✨!" },
+      { name: "Nguyễn Kim Khánh", content: "Chào Khánh nhé, Minh Anh đâyyy! 🎄 Giáng sinh đến rồi, tui gửi chút không khí Noel thật ấm áp đến Khánh nha 🙆🏼‍♀️. Tui ấn tượng với Khánh cực kỳ từ đợt Khánh tìm tòi tạo web làm brb cho mọi người luôn â🤧, tui thấy tinh thần học hỏi của Khánh đỉnh thật sự ✨. Dạo này trời cuối năm dễ trở gió lạnh, Khánh nhớ ăn no, ngủ đủ giấc và giữ ấm kỹ đừng để bị cảm nhé 🧣☕. Xong Noel là tới kỳ thi rồi, tui chúc Khánh giữ vững sự nhạy bén đó để ôn bài thật mượt, vào phòng thi tự tin và rinh về điểm số thật cao nha! Giáng sinh vui vẻ nhé Khánh ☃️❤️." },
+      { name: "Quynh Trang", content: "Chào Trang nhé, Minh Anh đâyyy! ❄️ Dù tụi mình chưa có dịp tiếp xúc nhiều, nhưng mùa lễ hội cuối năm gõ cửa rồi nên tui vẫn muốn gửi tặng Trang một lời chúc Giáng sinh thật bình yên và rạng rỡ 🎄. Thời tiết dạo này hay se lạnh bất chợt, Trang nhớ tự chăm sóc bản thân, ăn uống đầy đủ, ngủ sớm giữ sức và mặc ấm khi ra ngoài nhé 💃🏻💃🏻. Ngay sau Noel là bước vào kỳ thi rồi, tui chúc Trang ôn bài nhẹ đầu, gặp toàn câu tủ và làm bài đạt kết quả thật xuất sắc nha! Chúc Trang đón một mùa Giáng sinh ngọt ngào và ngập tràn quà xinh 🎁✨." }
+    ];
+
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+      document.getElementById(screenId)?.classList.add('active');
+    }
+
+    function spawnSoftIcons(x, y) {
+      const icons = ['🎀', '✨', '💖'];
+      icons.forEach((icon, i) => {
+        const el = document.createElement('span');
+        el.className = 'floating-icon';
+        el.textContent = icon;
+        const angle = (-Math.PI / 2) + (i - 1) * 0.55;
+        const dist = 28 + Math.random() * 16;
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        el.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+        el.style.setProperty('--rot', (i - 1) * 18 + 'deg');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 750);
+      });
+    }
+
+    document.addEventListener('pointerup', (e) => {
+      const btn = e.target.closest('button, a.tap-btn');
+      if (!btn || btn.disabled) return;
+      btn.classList.remove('gentle-pop');
+      void btn.offsetWidth;
+      btn.classList.add('gentle-pop');
+      spawnSoftIcons(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
+      setTimeout(() => btn.classList.remove('gentle-pop'), 280);
+    });
+
+    // Trang 1
+    const letterScrollBox = document.getElementById('letterScrollBox');
+    const nextBtnContainer = document.getElementById('nextBtnContainer');
+    const scrollHint = document.getElementById('scrollHint');
+    function checkScrollEnd() {
+      if (letterScrollBox.scrollTop + letterScrollBox.clientHeight >= letterScrollBox.scrollHeight - 40) {
+        nextBtnContainer.classList.remove('reveal-hidden');
+        nextBtnContainer.classList.add('reveal-show');
+        scrollHint.style.opacity = '0';
+      }
+    }
+    letterScrollBox.addEventListener('scroll', checkScrollEnd);
+    setTimeout(checkScrollEnd, 250);
+    document.getElementById('btnTiepTheo').addEventListener('click', () => showScreen('screen-2'));
+
+    // Trang 2
+    const questionSteps = [
+      { text: 'Nàng có muốn đọc tâm thư hămm??', yesPad: '14px 28px', yesSize: '1.25rem', noPad: '14px 24px', noSize: '1.2rem', showNo: true },
+      { text: 'Hăm đọc thật ạ🥹', yesPad: '18px 34px', yesSize: '1.45rem', noPad: '11px 18px', noSize: '1rem', showNo: true },
+      { text: 'Bỏ đi thiệt ạa😥', yesPad: '22px 42px', yesSize: '1.7rem', noPad: '8px 14px', noSize: '0.82rem', showNo: true },
+      { text: 'ĐỪNG ĐI MÀA😭😭', yesPad: '26px 50px', yesSize: '1.95rem', noPad: '6px 10px', noSize: '0.68rem', showNo: true },
+      { text: 'Hăm có cho đi nghe😤😤', yesPad: '28px 64px', yesSize: '2.2rem', noPad: '0px', noSize: '0px', showNo: false }
+    ];
+    let qStep = 0;
+    const btnDaCo = document.getElementById('btnDaCo');
+    const btnDaHam = document.getElementById('btnDaHam');
+    function renderQuestionStep() {
+      const s = questionSteps[qStep];
+      document.getElementById('questionText').textContent = s.text;
+      btnDaCo.style.padding = s.yesPad;
+      btnDaCo.style.fontSize = s.yesSize;
+      btnDaHam.style.display = s.showNo ? 'inline-flex' : 'none';
+      btnDaHam.style.padding = s.noPad;
+      btnDaHam.style.fontSize = s.noSize;
+    }
+    btnDaHam.addEventListener('click', () => { if (qStep < questionSteps.length - 1) { qStep++; renderQuestionStep(); } });
+    btnDaCo.addEventListener('click', () => showScreen('screen-7'));
+    renderQuestionStep();
+
+    // Trang 7
+    const CORRECT_PIN = '2512';
+    let enteredPin = '';
+    const pinDots = document.querySelectorAll('.pin-dot');
+    const pinDotsContainer = document.getElementById('pinDotsContainer');
+    const pinMessage = document.getElementById('pinMessage');
+    function updatePinUI() {
+      pinDots.forEach((dot, i) => {
+        dot.textContent = i < enteredPin.length ? '●' : '';
+        dot.classList.toggle('bg-[#ffe6f0]', i < enteredPin.length);
+      });
+    }
+    document.querySelectorAll('.keypad-btn[data-key]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (enteredPin.length >= 4) return;
+        enteredPin += btn.dataset.key;
+        pinMessage.textContent = '';
+        updatePinUI();
+        if (enteredPin.length === 4) {
+          if (enteredPin === CORRECT_PIN) {
+            pinMessage.style.color = '#3b9c6e';
+            pinMessage.textContent = 'Đúng rùiii! Đang mở hộp thư... 🎀';
+            setTimeout(() => { showScreen('screen-8'); initDeck(); }, 380);
+          } else {
+            pinMessage.style.color = '#e0527c';
+            pinMessage.textContent = 'Sai mất rùi, nhập lại nhen! 🙈';
+            pinDotsContainer.classList.add('shake');
+            setTimeout(() => { pinDotsContainer.classList.remove('shake'); enteredPin = ''; updatePinUI(); }, 350);
+          }
+        }
+      });
+    });
+    document.getElementById('btnPinDelete').addEventListener('click', () => { enteredPin = enteredPin.slice(0, -1); updatePinUI(); });
+    document.getElementById('btnPinClear').addEventListener('click', () => { enteredPin = ''; updatePinUI(); });
+
+    // Trang 8
+    let deck = [], currentIndex = 0, isSwiping = false;
+    const cardStack = document.getElementById('cardStack');
+    const cardCounter = document.getElementById('cardCounter');
+    const letterModal = document.getElementById('letterModal');
+    const searchInput = document.getElementById('searchMember');
+    const searchResults = document.getElementById('searchResults');
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+    function initDeck() { deck = shuffleArray(RAW_LETTERS); currentIndex = 0; isSwiping = false; renderStack(); }
+    function renderStack() {
+      cardStack.innerHTML = '';
+      const remaining = Math.max(0, deck.length - currentIndex);
+      cardCounter.textContent = `Còn lại: ${remaining} / ${deck.length}`;
+      if (remaining === 0) {
+        cardStack.innerHTML = `<div class="tinder-card"><div class="envelope-flap"></div><div class="relative z-10 text-center my-auto"><h3 class="font-bold text-xl text-[#b83f6d]">Hết thư rồi! 🎀</h3><button id="btnGoPage9FromDone" type="button" class="tap-btn mt-4 px-5 py-2.5 rounded-full bg-[#d45d8b] text-white font-bold text-sm">Tiếp theo →</button></div></div>`;
+        document.getElementById('btnGoPage9FromDone')?.addEventListener('click', () => showScreen('screen-9'));
+        return;
+      }
+      const maxOffset = Math.min(2, remaining - 1);
+      for (let offset = maxOffset; offset >= 0; offset--) {
+        const item = deck[currentIndex + offset];
+        const card = document.createElement('div');
+        card.className = 'tinder-card';
+        card.style.transform = `translateY(${offset * 12}px) scale(${1 - offset * 0.045})`;
+        card.style.zIndex = 10 - offset;
+        card.innerHTML = `<div class="envelope-flap"></div><div class="relative z-10 mt-9 w-14 h-14 rounded-full bg-white border-[3px] border-[#ffb8d2] flex items-center justify-center text-3xl">🎀</div><div class="relative z-10 text-center px-3 my-auto"><p class="text-[11px] font-bold uppercase text-[#d45d8b] mb-1">🍀 Gửi tặng 🍀</p><h3 class="font-bold text-[1.72rem] text-[#b83f6d]">${item.name}</h3></div><div class="relative z-10 px-4 py-1.5 rounded-full bg-[#fff0f6] border border-[#ffc8dd] text-[12px] font-bold text-[#c94e7d]">Bấm để mở tâm thư 💌</div>`;
+        if (offset === 0) attachSwipeEvents(card, item);
+        cardStack.appendChild(card);
+      }
+    }
+    function attachSwipeEvents(card, item) {
+      let startX = 0, startY = 0, currentX = 0, dragging = false;
+      card.addEventListener('pointerdown', (e) => { dragging = true; startX = e.clientX; startY = e.clientY; currentX = 0; card.setPointerCapture?.(e.pointerId); });
+      card.addEventListener('pointermove', (e) => { if (!dragging) return; currentX = e.clientX - startX; card.style.transform = `translate(${currentX}px, ${(e.clientY - startY) * 0.25}px) rotate(${currentX * 0.06}deg)`; });
+      const endDrag = (e) => {
+        if (!dragging) return; dragging = false;
+        if (Math.abs(currentX) > 75) swipeCard(card, currentX > 0 ? 1 : -1);
+        else if (Math.abs(currentX) < 10 && Math.abs(e.clientY - startY) < 10) { card.style.transform = ''; openLetter(item); }
+        else card.style.transform = '';
+      };
+      card.addEventListener('pointerup', endDrag); card.addEventListener('pointercancel', endDrag);
+    }
+    function swipeCard(cardEl, dir) {
+      if (isSwiping || currentIndex >= deck.length) return; isSwiping = true;
+      if (cardEl) { cardEl.style.transition = 'transform 0.3s ease, opacity 0.3s ease'; cardEl.style.transform = `translate(${dir * 420}px, -16px) rotate(${dir * 20}deg)`; cardEl.style.opacity = '0'; }
+      setTimeout(() => { currentIndex++; isSwiping = false; renderStack(); }, 250);
+    }
+    function openLetter(item) {
+      document.getElementById('modalMemberName').textContent = item.name;
+      document.getElementById('modalLetterBody').textContent = item.content;
+      letterModal.classList.remove('hidden');
+    }
+    document.getElementById('btnNextToPage9').addEventListener('click', () => { letterModal.classList.add('hidden'); showScreen('screen-9'); });
+    document.getElementById('btnBackToDeck').addEventListener('click', () => showScreen('screen-8'));
+    document.getElementById('btnSwipeLeft').addEventListener('click', () => swipeCard(cardStack.querySelector('.tinder-card:last-child'), -1));
+    document.getElementById('btnSwipeRight').addEventListener('click', () => swipeCard(cardStack.querySelector('.tinder-card:last-child'), 1));
+    document.getElementById('btnOpenCurrent').addEventListener('click', () => { if (currentIndex < deck.length) openLetter(deck[currentIndex]); });
+    document.getElementById('btnShuffle').addEventListener('click', initDeck);
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) { searchResults.classList.add('hidden'); return; }
+      const matches = RAW_LETTERS.filter((x) => x.name.toLowerCase().includes(q));
+      searchResults.innerHTML = matches.length
+        ? matches.map((m, i) => `<button type="button" data-search-i="${i}" class="tap-btn w-full text-left px-3 py-1.5 rounded-xl hover:bg-[#fff0f6] text-xs font-bold text-[#c94e7d]">${m.name}</button>`).join('')
+        : `<p class="text-xs text-center text-[#b85a7d] py-2">Không tìm thấy tên này</p>`;
+      searchResults.dataset.matches = JSON.stringify(matches);
+      searchResults.classList.remove('hidden');
+    });
+    searchResults.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-search-i]');
+      if (!btn) return;
+      const matches = JSON.parse(searchResults.dataset.matches || '[]');
+      const item = matches[Number(btn.dataset.searchI)];
+      searchResults.classList.add('hidden');
+      searchInput.value = '';
+      if (item) openLetter(item);
+    });
+
+    // Spotify riêng từng phiên
+    const btnToggleMusicForm = document.getElementById('btnToggleMusicForm');
+    const musicFormBox = document.getElementById('musicFormBox');
+    const spotifyDiscLink = document.getElementById('spotifyDiscLink');
+    const spotifyEmbedWrap = document.getElementById('spotifyEmbedWrap');
+    btnToggleMusicForm.addEventListener('click', () => musicFormBox.classList.toggle('hidden'));
+    function extractSpotifyEmbedUrl(url) {
+      const m = url.match(/open\.spotify\.com\/(track|playlist|album|episode)\/([a-zA-Z0-9]+)/);
+      return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator` : null;
+    }
+    function applySessionSpotify(url) {
+      if (!url) return;
+      spotifyDiscLink.href = url;
+      const embed = extractSpotifyEmbedUrl(url);
+      if (embed) {
+        spotifyEmbedWrap.classList.remove('hidden');
+        spotifyEmbedWrap.innerHTML = `<iframe src="${embed}" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+      }
+    }
+    document.getElementById('btnSaveSpotify').addEventListener('click', () => {
+      const raw = document.getElementById('spotifyTrackInput').value.trim();
+      if (!raw) return;
+      sessionStorage.setItem('cloveris_spotify_url', raw);
+      applySessionSpotify(raw);
+    });
+    applySessionSpotify(sessionStorage.getItem('cloveris_spotify_url'));
+
+    // Trang 9
+    const STORAGE_KEY = 'cloveris_community_letters_v1';
+    const communityLettersList = document.getElementById('communityLettersList');
+    const communityCount = document.getElementById('communityCount');
+    let pendingDeleteId = null;
+
+    function getCommunityLetters() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
+    }
+    function saveCommunityLetters(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function maskEmail(email) {
+      const [user, domain] = String(email).split('@');
+      return domain ? `${user.slice(0, 2)}***@${domain}` : '***';
+    }
+
+    function renderCommunityLetters() {
+      const list = getCommunityLetters();
+      communityCount.textContent = `${list.length} thư`;
+      if (!list.length) {
+        communityLettersList.innerHTML = `<p class="text-xs text-center text-[#9f637b] bg-white/85 rounded-2xl p-4 border border-[#ffd4e5]">Chưa có tâm thư nào, hãy gửi lá thư đầu tiên nhé 💌</p>`;
+        return;
+      }
+      communityLettersList.innerHTML = list.map((item, idx) => `
+        <article class="floating-letter bg-white/95 rounded-2xl border-2 border-[#ffd4e5] p-3.5 space-y-2 shadow-sm" style="animation-delay: ${(idx % 4) * -0.8}s">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="font-bold text-sm text-[#c94e7d]">${escapeHtml(item.name)} 🎀</p>
+              <p class="text-[10.5px] text-[#a66780]">Email: ${maskEmail(item.email)}</p>
+            </div>
+            <button type="button" data-delete-id="${item.id}" class="tap-btn px-2.5 py-1 rounded-xl bg-[#ffe6f0] hover:bg-[#ffd0e3] text-[#c94e7d] text-[11px] font-bold">
+              Xóa
+            </button>
+          </div>
+          <p class="text-xs text-[#6b3b4e] whitespace-pre-line leading-relaxed">${escapeHtml(item.message)}</p>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('communityLetterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim().toLowerCase();
+      const message = document.getElementById('senderMessage').value.trim();
+      if (!name || !email || !message) return;
+      const list = getCommunityLetters();
+      list.unshift({ id: String(Date.now()), name, email, message });
+      saveCommunityLetters(list);
+      e.target.reset();
+      document.getElementById('communityFeedback').textContent = 'Đã gửi! Tâm thư đang bay lơ lửng ✨';
+      renderCommunityLetters();
+    });
+
+    const deleteModal = document.getElementById('deleteModal');
+    const deleteEmailInput = document.getElementById('deleteEmailInput');
+    const deleteErrorMsg = document.getElementById('deleteErrorMsg');
+
+    communityLettersList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-delete-id]');
+      if (!btn) return;
+      pendingDeleteId = btn.dataset.deleteId;
+      deleteEmailInput.value = '';
+      deleteErrorMsg.textContent = '';
+      deleteModal.classList.remove('hidden');
+    });
+
+    document.getElementById('btnCancelDelete').addEventListener('click', () => {
+      pendingDeleteId = null;
+      deleteModal.classList.add('hidden');
+    });
+
+    document.getElementById('btnConfirmDelete').addEventListener('click', () => {
+      const list = getCommunityLetters();
+      const target = list.find((x) => x.id === pendingDeleteId);
+      if (!target) return;
+      if (deleteEmailInput.value.trim().toLowerCase() !== target.email.toLowerCase()) {
+        deleteErrorMsg.textContent = 'Email không khớp, chỉ chủ thư mới xóa được!';
+        return;
+      }
+      saveCommunityLetters(list.filter((x) => x.id !== pendingDeleteId));
+      pendingDeleteId = null;
+      deleteModal.classList.add('hidden');
+      renderCommunityLetters();
+    });
+
+    initDeck();
+    renderCommunityLetters();
+  </script>
+</body>
+</html>
