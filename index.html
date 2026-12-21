@@ -48,7 +48,7 @@
       }
     }
 
-    /* ===== HIỆU ỨNG TUYẾT RƠI NHẸ CHO TẤT CẢ CÁC TRANG ===== */
+    /* 1. Hiệu ứng tuyết rơi nhẹ xuyên suốt mọi trang */
     #snowLayer {
       position: absolute;
       inset: 0;
@@ -75,6 +75,7 @@
       100% { transform: translate3d(var(--snow-drift, 24px), 106vh, 0) rotate(220deg); opacity: 0; }
     }
 
+    /* Nền trang trí từng màn hình */
     .bg-stripes-stars {
       background-color: #fff6f9;
       background-image:
@@ -269,6 +270,9 @@
       box-shadow: 0 4px 12px rgba(212, 93, 139, 0.25);
       animation: spinCD 6s linear infinite;
     }
+    .cd-mini.paused {
+      animation-play-state: paused;
+    }
 
     .tinder-card {
       position: absolute;
@@ -338,11 +342,15 @@
 <body>
   <div id="app-frame">
 
-    <!-- Lớp tuyết rơi nhẹ xuyên suốt tất cả các trang -->
+    <!-- 1. Lớp tuyết rơi nhẹ xuyên suốt mọi trang -->
     <div id="snowLayer" aria-hidden="true"></div>
 
-    <!-- Đĩa CD Spotify mini góc trên phải -->
+    <!-- 2. Đĩa CD Spotify mini góc trên phải + nút + + nút bật/tắt âm thanh -->
     <div id="spotifyCorner" class="spotify-corner">
+      <button id="btnToggleMute" type="button" title="Bật/Tắt âm thanh"
+              class="tap-btn w-7 h-7 rounded-full bg-white/95 border border-[#ffc8dd] text-[#c94e7d] text-xs font-bold shadow-sm">
+        🔊
+      </button>
       <a id="spotifyDiscLink" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer"
          title="Mở Spotify" class="tap-btn cd-mini block"></a>
       <button id="btnToggleMusicForm" type="button" title="Đổi nhạc Spotify riêng"
@@ -360,7 +368,7 @@
       </div>
     </div>
 
-    <!-- TRANG 1 -->
+    <!-- 4. TRANG 1 -->
     <section id="screen-1" class="screen active bg-stripes-stars p-5 items-center justify-center">
       <div class="pointer-events-none absolute top-4 left-4 text-xl opacity-80">✨</div>
       <div class="pointer-events-none absolute bottom-5 left-5 text-xl opacity-80">🌸</div>
@@ -394,7 +402,7 @@
       </div>
     </section>
 
-    <!-- TRANG 2 -->
+    <!-- 5. TRANG 2 -->
     <section id="screen-2" class="screen bg-stripes-stars p-5 items-center justify-center">
       <div class="pointer-events-none absolute top-6 left-6 text-2xl">🎀</div>
       <div class="pointer-events-none absolute top-8 right-16 text-xl">✨</div>
@@ -411,7 +419,7 @@
       </div>
     </section>
 
-    <!-- TRANG 7 -->
+    <!-- 6. TRANG 7 -->
     <section id="screen-7" class="screen bg-gingham p-6 items-center justify-center">
       <div class="pointer-events-none absolute top-5 left-5 text-2xl">🎀</div>
       <div class="pointer-events-none absolute bottom-5 left-6 text-2xl">🍀</div>
@@ -445,10 +453,10 @@
       </div>
     </section>
 
-    <!-- TRANG 8 -->
+    <!-- 7. TRANG 8 -->
     <section id="screen-8" class="screen bg-argyle p-4 flex flex-col">
       <div class="w-full bg-white/92 rounded-2xl border-2 border-[#ffc8dd] px-3.5 py-2.5 flex flex-col gap-2 shrink-0 z-30">
-        <div class="flex items-center justify-between gap-2 pr-14">
+        <div class="flex items-center justify-between gap-2 pr-24">
           <span class="font-bold text-[#c94e7d] text-[1rem]">🎀 Tìm Tên Cậu Nha</span>
           <div class="flex items-center gap-1.5">
             <span id="cardCounter" class="text-[11px] font-bold text-white bg-[#d45d8b] px-2.5 py-1 rounded-full">
@@ -479,10 +487,10 @@
       </div>
     </section>
 
-    <!-- TRANG 9 -->
+    <!-- 8. TRANG 9 -->
     <section id="screen-9" class="screen bg-page9">
       <div class="pink-scroll flex-1 overflow-y-auto px-4 py-6 space-y-5">
-        <div class="flex items-center justify-between bg-white/92 rounded-2xl border-2 border-[#ffc8dd] px-3.5 py-2.5 pr-14">
+        <div class="flex items-center justify-between bg-white/92 rounded-2xl border-2 border-[#ffc8dd] px-3.5 py-2.5 pr-24">
           <div>
             <h2 class="font-bold text-[1.15rem] text-[#c94e7d]">💌 Góc Tâm Thư Cloveris</h2>
             <p class="text-[11px] font-semibold text-[#9c5a74]">Gửi xong thư sẽ bay lơ lửng ✨</p>
@@ -589,7 +597,7 @@
   </div>
 
   <script>
-    // ===== TẠO TUYẾT RƠI NHẸ CHO TẤT CẢ CÁC TRANG =====
+    // 1. Hiệu ứng tuyết rơi nhẹ xuyên suốt mọi trang
     (function initSnow() {
       const snowLayer = document.getElementById('snowLayer');
       if (!snowLayer) return;
@@ -609,6 +617,68 @@
       }
     })();
 
+    // 3. Âm thanh bấm nút bằng Web Audio API
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function playTapSound(type = 'tap') {
+      if (!soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.09, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.22);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (type === 'error') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(260, now);
+          osc.frequency.exponentialRampToValueAtTime(175, now + 0.16);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.08, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.18);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.055);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.065, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.08);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.085);
+        }
+      } catch (e) {
+        // Bỏ qua nếu trình duyệt chặn audio
+      }
+    }
+
+    const btnToggleMute = document.getElementById('btnToggleMute');
+    btnToggleMute.addEventListener('click', (e) => {
+      e.stopPropagation();
+      soundEnabled = !soundEnabled;
+      btnToggleMute.textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playTapSound('tap');
+    });
+
+    // Dữ liệu 61 lá thư (59 người cũ + Nguyễn Kim Khánh + Quynh Trang)
     const RAW_LETTERS = [
       { name: "Thằn Lằn", content: "Xin chào Lằn, tui là Minh Anh đâyyy. Mặc dù tui chỉ mới vô và đồng hành với Lằn quà vài mùa giải, nhưng tui vẫn luôn cảnh thấy Lằn là một leader rất tốt và đáng iuu mặc dù công việc chồng chất và off mạng xã hội vì cuộc sống riêng, nhưng lằn luôn hỏi thăm Cloveris qua người khác, tui rất thích điểm này đóo, chúc Lằn có một cái giáng sinh thật vui vẻe😆 và chúc Lằn đỗ NV1 nhaaa, 17 tuổi phải làm gì😤 17 tuổi là phải bẻ gãy sững trâu đó nhaaa!!🫣🫣" },
       { name: "Thanh Cảnh", content: "Xin chào Cảnh, toy là Minh Anh đây hehe🤭. Trước hết, chú Cảnh có một cái Giáng sinh thật an lành, ấm áp và thật nhiều niềm vui nhenn😣😣 tui chưa tiếp xúc nhiều với Cảnh, nhưng Cảnh gây cho tui một cái ấn tượng rất sâu sắc từ cái cách Cảnh nhẹ nhàng chỉ bảo mọi người, luôn cố gắng làm công việc leader của mình thật tốt dù đang bận học ý💯. mong Cảnh luôn giữ sức khoẻ, không để bị ốm để tiếp tục được với Cloveris và Cortis nhaaa chúc Cảnh đợt thi này đạt được kết quả thật tốt và đỗ NV1 nhaaa🎀 cố lên! cố lênn!!" },
@@ -699,6 +769,7 @@
     document.addEventListener('pointerup', (e) => {
       const btn = e.target.closest('button, a.tap-btn');
       if (!btn || btn.disabled) return;
+      if (btn.id !== 'btnToggleMute') playTapSound('tap');
       btn.classList.remove('gentle-pop');
       void btn.offsetWidth;
       btn.classList.add('gentle-pop');
@@ -745,7 +816,7 @@
     btnDaCo.addEventListener('click', () => showScreen('screen-7'));
     renderQuestionStep();
 
-    // Trang 7
+    // Trang 7: Khóa PIN 2512
     const CORRECT_PIN = '2512';
     let enteredPin = '';
     const pinDots = document.querySelectorAll('.pin-dot');
@@ -765,10 +836,12 @@
         updatePinUI();
         if (enteredPin.length === 4) {
           if (enteredPin === CORRECT_PIN) {
+            playTapSound('success');
             pinMessage.style.color = '#3b9c6e';
             pinMessage.textContent = 'Đúng rùiii! Đang mở hộp thư... 🎀';
             setTimeout(() => { showScreen('screen-8'); initDeck(); }, 380);
           } else {
+            playTapSound('error');
             pinMessage.style.color = '#e0527c';
             pinMessage.textContent = 'Sai mất rùi, nhập lại nhen! 🙈';
             pinDotsContainer.classList.add('shake');
@@ -780,7 +853,7 @@
     document.getElementById('btnPinDelete').addEventListener('click', () => { enteredPin = enteredPin.slice(0, -1); updatePinUI(); });
     document.getElementById('btnPinClear').addEventListener('click', () => { enteredPin = ''; updatePinUI(); });
 
-    // Trang 8
+    // Trang 8: Bộ thẻ Tinder 61 lá thư
     let deck = [], currentIndex = 0, isSwiping = false;
     const cardStack = document.getElementById('cardStack');
     const cardCounter = document.getElementById('cardCounter');
@@ -867,7 +940,7 @@
       if (item) openLetter(item);
     });
 
-    // Spotify riêng từng phiên
+    // 2. Spotify riêng cho phiên (sessionStorage)
     const btnToggleMusicForm = document.getElementById('btnToggleMusicForm');
     const musicFormBox = document.getElementById('musicFormBox');
     const spotifyDiscLink = document.getElementById('spotifyDiscLink');
@@ -891,10 +964,11 @@
       if (!raw) return;
       sessionStorage.setItem('cloveris_spotify_url', raw);
       applySessionSpotify(raw);
+      playTapSound('success');
     });
     applySessionSpotify(sessionStorage.getItem('cloveris_spotify_url'));
 
-    // Trang 9
+    // 8. Trang 9: Góc tâm thư cộng đồng (localStorage + bay lơ lửng + xóa theo email)
     const STORAGE_KEY = 'cloveris_community_letters_v1';
     const communityLettersList = document.getElementById('communityLettersList');
     const communityCount = document.getElementById('communityCount');
@@ -945,6 +1019,7 @@
       list.unshift({ id: String(Date.now()), name, email, message });
       saveCommunityLetters(list);
       e.target.reset();
+      playTapSound('success');
       document.getElementById('communityFeedback').textContent = 'Đã gửi! Tâm thư đang bay lơ lửng ✨';
       renderCommunityLetters();
     });
@@ -972,12 +1047,14 @@
       const target = list.find((x) => x.id === pendingDeleteId);
       if (!target) return;
       if (deleteEmailInput.value.trim().toLowerCase() !== target.email.toLowerCase()) {
+        playTapSound('error');
         deleteErrorMsg.textContent = 'Email không khớp, chỉ chủ thư mới xóa được!';
         return;
       }
       saveCommunityLetters(list.filter((x) => x.id !== pendingDeleteId));
       pendingDeleteId = null;
       deleteModal.classList.add('hidden');
+      playTapSound('success');
       renderCommunityLetters();
     });
 
