@@ -110,11 +110,11 @@
     }
 
     .bg-page9 {
-      background-color: #fff7fa;
+      background-color: #fff2f8;
       background-image:
-        radial-gradient(circle, rgba(244, 166, 197, 0.42) 2.2px, transparent 2.4px),
-        linear-gradient(180deg, #f8d4e3 0 22px, transparent 22px),
-        linear-gradient(0deg, #f8d4e3 0 22px, transparent 22px);
+        radial-gradient(circle, rgba(244, 143, 186, 0.35) 2.2px, transparent 2.4px),
+        linear-gradient(180deg, #f9cde0 0 22px, transparent 22px),
+        linear-gradient(0deg, #f9cde0 0 22px, transparent 22px);
       background-size: 28px 28px, 100% 100%, 100% 100%;
     }
 
@@ -159,12 +159,12 @@
       position: fixed;
       pointer-events: none;
       z-index: 9999;
-      font-size: 1.05rem;
-      animation: floatBurst 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      font-size: 1.15rem;
+      animation: floatBurst 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes floatBurst {
-      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.7); }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.08) rotate(var(--rot)); }
+      0% { opacity: 0.98; transform: translate(-50%, -50%) scale(0.65); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.22) rotate(var(--rot)); }
     }
 
     .btn-tiep-theo {
@@ -312,31 +312,25 @@
       display: flex; align-items: center; justify-content: center;
     }
 
-    .letter-paper {
-      background: #fffdfd;
-      border: 2px solid #ffc6dc;
-      border-radius: 22px;
-      box-shadow: 0 10px 24px rgba(212, 93, 139, 0.12);
-      position: relative;
-      overflow: hidden;
+    .voice-card {
+      background: linear-gradient(145deg, #fff8fb 0%, #ffe3ef 100%);
+      border: 2px solid #f7a8c9;
+      border-radius: 18px;
+      padding: 12px 10px;
+      box-shadow: 0 6px 14px rgba(212, 93, 139, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: #b83f6d;
     }
-    .letter-paper::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 10px;
-      background: repeating-linear-gradient(-45deg, #f28bb2, #f28bb2 10px, #fff 10px, #fff 20px);
+    .voice-card.playing {
+      background: linear-gradient(145deg, #ff7eb3 0%, #d45d8b 100%);
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 8px 20px rgba(212, 93, 139, 0.35);
     }
-
-    @keyframes letterFloat {
-      0%, 100% { transform: translateY(0px) rotate(-0.5deg); }
-      50% { transform: translateY(-7px) rotate(0.7deg); }
-    }
-    .floating-letter {
-      animation: letterFloat 3.6s ease-in-out infinite;
-      will-change: transform;
-    }
-    .floating-letter:hover { animation-play-state: paused; }
   </style>
 </head>
 <body>
@@ -368,7 +362,7 @@
       </div>
     </div>
 
-    <!-- 4. TRANG 1 -->
+    <!-- TRANG 1 -->
     <section id="screen-1" class="screen active bg-stripes-stars p-5 items-center justify-center">
       <div class="pointer-events-none absolute top-4 left-4 text-xl opacity-80">✨</div>
       <div class="pointer-events-none absolute bottom-5 left-5 text-xl opacity-80">🌸</div>
@@ -402,7 +396,7 @@
       </div>
     </section>
 
-    <!-- 5. TRANG 2 -->
+    <!-- TRANG 2 -->
     <section id="screen-2" class="screen bg-stripes-stars p-5 items-center justify-center">
       <div class="pointer-events-none absolute top-6 left-6 text-2xl">🎀</div>
       <div class="pointer-events-none absolute top-8 right-16 text-xl">✨</div>
@@ -419,7 +413,7 @@
       </div>
     </section>
 
-    <!-- 6. TRANG 7 -->
+    <!-- TRANG 7 -->
     <section id="screen-7" class="screen bg-gingham p-6 items-center justify-center">
       <div class="pointer-events-none absolute top-5 left-5 text-2xl">🎀</div>
       <div class="pointer-events-none absolute bottom-5 left-6 text-2xl">🍀</div>
@@ -453,7 +447,7 @@
       </div>
     </section>
 
-    <!-- 7. TRANG 8 -->
+    <!-- TRANG 8 -->
     <section id="screen-8" class="screen bg-argyle p-4 flex flex-col">
       <div class="w-full bg-white/92 rounded-2xl border-2 border-[#ffc8dd] px-3.5 py-2.5 flex flex-col gap-2 shrink-0 z-30">
         <div class="flex items-center justify-between gap-2 pr-24">
@@ -487,42 +481,78 @@
       </div>
     </section>
 
-    <!-- 8. TRANG 9 -->
+    <!-- TRANG 9 -->
     <section id="screen-9" class="screen bg-page9">
-      <div class="pink-scroll flex-1 overflow-y-auto px-4 py-6 space-y-5">
-        <div class="flex items-center justify-between bg-white/92 rounded-2xl border-2 border-[#ffc8dd] px-3.5 py-2.5 pr-24">
+      <div class="pink-scroll flex-1 overflow-y-auto px-4 py-6 space-y-5 relative">
+        <div class="pointer-events-none fixed top-20 left-2 text-lg opacity-80">🩷</div>
+        <div class="pointer-events-none fixed bottom-24 right-2 text-lg opacity-80">🎀</div>
+
+        <div class="flex items-center justify-between bg-white/95 rounded-2xl border-2 border-[#f7a8c9] px-3.5 py-2.5 pr-24 shadow-sm">
           <div>
-            <h2 class="font-bold text-[1.15rem] text-[#c94e7d]">💌 Góc Tâm Thư Cloveris</h2>
-            <p class="text-[11px] font-semibold text-[#9c5a74]">Gửi xong thư sẽ bay lơ lửng ✨</p>
+            <h2 class="font-bold text-[1.15rem] text-[#c94e7d]">🩷 Góc Ngọt Ngào Cloveris</h2>
+            <p class="text-[11px] font-semibold text-[#b85a7d]">🌸🎀💖✨</p>
           </div>
-          <button id="btnBackToDeck" type="button" class="tap-btn px-3 py-1.5 rounded-xl bg-[#fff0f6] border border-[#ffc8dd] text-xs font-bold text-[#c94e7d]">
+          <button id="btnBackToDeck" type="button" class="tap-btn px-3 py-1.5 rounded-xl bg-[#ffe6f0] border border-[#f7a8c9] text-xs font-bold text-[#c94e7d]">
             ← Hộp thư
           </button>
         </div>
 
-        <form id="communityLetterForm" class="letter-paper p-4 pt-6 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-[#c94e7d] text-base">✉️ Viết lá thư của bạn 🎀</span>
-            <span class="text-[11px] font-bold text-[#b36c88]">Email để xóa</span>
-          </div>
-          <input id="senderName" type="text" required placeholder="Tên hoặc biệt danh của bạn..." class="w-full rounded-xl bg-[#fff7fa] border border-[#ffd4e5] px-3 py-2 text-xs font-semibold text-[#6b3b4e] focus:outline-none focus:border-[#d45d8b]" />
-          <input id="senderEmail" type="email" required placeholder="Email của bạn (chỉ bạn mới xóa được thư này)..." class="w-full rounded-xl bg-[#fff7fa] border border-[#ffd4e5] px-3 py-2 text-xs font-semibold text-[#6b3b4e] focus:outline-none focus:border-[#d45d8b]" />
-          <textarea id="senderMessage" rows="4" required placeholder="Gửi đôi lời ấm áp cho Cloveris & Minh Anh..." class="w-full rounded-xl bg-[#fff7fa] border border-[#ffd4e5] px-3 py-2 text-xs font-semibold text-[#6b3b4e] focus:outline-none focus:border-[#d45d8b] resize-none"></textarea>
-          <button type="submit" class="tap-btn w-full py-2.5 rounded-2xl bg-[#d45d8b] hover:bg-[#c44a79] text-white font-bold text-sm shadow-md">
-            Gửi cho mọi người 💌
-          </button>
-          <p id="communityFeedback" class="text-xs font-bold text-center text-[#c94e7d] min-h-[16px]"></p>
-        </form>
-
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-sm text-[#b83f6d]">🎈 Tâm thư đang bay</h3>
-            <span id="communityCount" class="text-[11px] font-bold text-[#d45d8b] bg-white px-2.5 py-0.5 rounded-full border border-[#ffc8dd]">0 thư</span>
-          </div>
-          <div id="communityLettersList" class="space-y-3"></div>
+        <!-- Lời cảm ơn -->
+        <div class="bg-white/95 rounded-[28px] border-[3px] border-[#f49bc0] p-6 text-center shadow-[0_12px_28px_rgba(212,93,139,0.18)] space-y-2">
+          <div class="text-2xl tracking-widest">🌸 🎀 🩷 🎀 🌸</div>
+          <h3 class="font-bold text-[1.45rem] leading-snug text-[#c94e7d]">
+            CẢM ƠN VÌ ĐÃ ĐỌC ẠAA
+          </h3>
+          <div class="text-lg tracking-widest text-[#e56b9d]">💖 ✨ 🌷 ✨ 💖</div>
         </div>
 
-        <footer class="bg-white/95 rounded-[26px] border-2 border-[#ffc8dd] p-4 text-center space-y-3 mb-4">
+        <!-- Phần voice: Dừng lại một chút cùng mấy bé nhaa -->
+        <section class="bg-white/95 rounded-[28px] border-[3px] border-[#f49bc0] p-4 shadow-[0_10px_24px_rgba(212,93,139,0.16)] space-y-3">
+          <div class="text-center">
+            <h3 class="font-bold text-[1.15rem] text-[#c94e7d]">
+              🎀 Dừng lại một chút cùng mấy bé nhaa 🩷
+            </h3>
+            <p id="voiceStatusText" class="text-[11.5px] font-semibold text-[#b85a7d] mt-0.5">
+              Chạm vào tên để nghe voice • Nhấn lại để dừng 🎶
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" class="voice-card tap-btn" data-member="JAMES" data-voice-index="3">
+              <span class="text-lg">🩷</span>
+              <span class="font-bold text-sm tracking-wide">JAMES</span>
+              <span class="text-[10.5px] font-semibold opacity-80">Voice 4 ♪</span>
+            </button>
+
+            <button type="button" class="voice-card tap-btn" data-member="JUHOON" data-voice-index="1">
+              <span class="text-lg">🎀</span>
+              <span class="font-bold text-sm tracking-wide">JUHOON</span>
+              <span class="text-[10.5px] font-semibold opacity-80">Voice 2 ♫</span>
+            </button>
+
+            <button type="button" class="voice-card tap-btn" data-member="MARTIN" data-voice-index="2">
+              <span class="text-lg">🌸</span>
+              <span class="font-bold text-sm tracking-wide">MARTIN</span>
+              <span class="text-[10.5px] font-semibold opacity-80">Voice 3 🎵</span>
+            </button>
+
+            <button type="button" class="voice-card tap-btn" data-member="SEONGHYEON" data-voice-index="0">
+              <span class="text-lg">💖</span>
+              <span class="font-bold text-sm tracking-wide">SEONGHYEON</span>
+              <span class="text-[10.5px] font-semibold opacity-80">Voice 1 🎶</span>
+            </button>
+
+            <button type="button" class="voice-card tap-btn col-span-2" data-member="KEONHO" data-voice-index="4">
+              <span class="text-lg">🌷</span>
+              <span class="font-bold text-sm tracking-wide">KEONHO</span>
+              <span class="text-[10.5px] font-semibold opacity-80">Voice 5 ♪</span>
+            </button>
+          </div>
+          <audio id="memberVoicePlayer" preload="none"></audio>
+        </section>
+
+        <!-- Mục theo dõi hoặc liên hệ Minh Anh -->
+        <footer class="bg-white/95 rounded-[26px] border-2 border-[#f49bc0] p-4 text-center space-y-3 mb-4 shadow-sm">
           <p class="font-bold text-sm text-[#c94e7d] leading-snug">
             LIÊN HỆ HOẶC THEO DÕI MINH ANH NHÉ!!😚
           </p>
@@ -580,20 +610,6 @@
       </div>
     </div>
 
-    <!-- MODAL XÁC NHẬN XÓA BẰNG EMAIL -->
-    <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-[#522839]/45 flex items-center justify-center p-4">
-      <div class="w-full max-w-[320px] bg-white rounded-3xl border-2 border-[#ffc8dd] p-4 space-y-3">
-        <h3 class="font-bold text-base text-[#c94e7d]">Xóa tâm thư của bạn</h3>
-        <p class="text-xs text-[#6b3b4e]">Nhập đúng email đã dùng để gửi tâm thư này mới xóa được nhé.</p>
-        <input id="deleteEmailInput" type="email" placeholder="email@example.com" class="w-full rounded-xl bg-[#fff7fa] border border-[#ffd4e5] px-3 py-2 text-xs font-semibold text-[#6b3b4e] focus:outline-none focus:border-[#d45d8b]" />
-        <p id="deleteErrorMsg" class="text-xs font-bold text-[#e0527c] min-h-[16px]"></p>
-        <div class="flex justify-end gap-2">
-          <button id="btnCancelDelete" type="button" class="tap-btn px-3.5 py-1.5 rounded-xl bg-[#fff0f6] text-[#c94e7d] text-xs font-bold">Hủy</button>
-          <button id="btnConfirmDelete" type="button" class="tap-btn px-3.5 py-1.5 rounded-xl bg-[#d45d8b] text-white text-xs font-bold">Xóa</button>
-        </div>
-      </div>
-    </div>
-
   </div>
 
   <script>
@@ -617,7 +633,7 @@
       }
     })();
 
-    // 3. Âm thanh bấm nút bằng Web Audio API
+    // 2. Âm thanh bấm nút bằng Web Audio API
     let audioCtx = null;
     let soundEnabled = true;
 
@@ -665,9 +681,7 @@
           osc.start(now);
           osc.stop(now + 0.085);
         }
-      } catch (e) {
-        // Bỏ qua nếu trình duyệt chặn audio
-      }
+      } catch (e) {}
     }
 
     const btnToggleMute = document.getElementById('btnToggleMute');
@@ -675,10 +689,11 @@
       e.stopPropagation();
       soundEnabled = !soundEnabled;
       btnToggleMute.textContent = soundEnabled ? '🔊' : '🔇';
+      if (!soundEnabled) stopVoice();
       if (soundEnabled) playTapSound('tap');
     });
 
-    // Dữ liệu 61 lá thư (59 người cũ + Nguyễn Kim Khánh + Quynh Trang)
+    // Dữ liệu 61 lá thư
     const RAW_LETTERS = [
       { name: "Thằn Lằn", content: "Xin chào Lằn, tui là Minh Anh đâyyy. Mặc dù tui chỉ mới vô và đồng hành với Lằn quà vài mùa giải, nhưng tui vẫn luôn cảnh thấy Lằn là một leader rất tốt và đáng iuu mặc dù công việc chồng chất và off mạng xã hội vì cuộc sống riêng, nhưng lằn luôn hỏi thăm Cloveris qua người khác, tui rất thích điểm này đóo, chúc Lằn có một cái giáng sinh thật vui vẻe😆 và chúc Lằn đỗ NV1 nhaaa, 17 tuổi phải làm gì😤 17 tuổi là phải bẻ gãy sững trâu đó nhaaa!!🫣🫣" },
       { name: "Thanh Cảnh", content: "Xin chào Cảnh, toy là Minh Anh đây hehe🤭. Trước hết, chú Cảnh có một cái Giáng sinh thật an lành, ấm áp và thật nhiều niềm vui nhenn😣😣 tui chưa tiếp xúc nhiều với Cảnh, nhưng Cảnh gây cho tui một cái ấn tượng rất sâu sắc từ cái cách Cảnh nhẹ nhàng chỉ bảo mọi người, luôn cố gắng làm công việc leader của mình thật tốt dù đang bận học ý💯. mong Cảnh luôn giữ sức khoẻ, không để bị ốm để tiếp tục được với Cloveris và Cortis nhaaa chúc Cảnh đợt thi này đạt được kết quả thật tốt và đỗ NV1 nhaaa🎀 cố lên! cố lênn!!" },
@@ -737,7 +752,7 @@
       { name: "Haa Anh", content: "Chào Haa Anh nhé, Minh Anh đâyyy! 🦌 Tụi mình ít khi tiếp xúc, nhưng không khí Giáng sinh rộn ràng quá nên tui gửi chút niềm vui cuối năm đến Haa Anh 🎄. Dạo này trời dễ trở gió lạnh, nhớ ăn nóng uống ấm và nghỉ ngơi đầy đủ nha 🧣. Ngay sau Noel là thi rồi, chúc Haa Anh ôn tập hiệu quả và bứt phá điểm cao thật ngoạn mục nhé ✨!" },
       { name: "Thảo Vy", content: "Chào Thảo Vy nhé, Minh Anh đâyyy! 🎄 Tuy tui với Vy ít tiếp xúc, nhưng Noel về rồi nên tui muốn gửi đến Vy một lời chúc thật ngọt ngào và may mắn 🎁. Trời dạo này hay lạnh về tối, Vy nhớ giữ ấm cơ thể, ăn no và ngủ đủ giấc nha 🧤. Sau lễ là thi rồi, chúc Vy học nhanh nhớ lâu và chinh phục trọn vẹn kỳ thi nhé 🍀!" },
       { name: "Tr Phuong Anh", content: "Chào Phương Anh nhé, Minh Anh đâyyy! 🎅 Dù tụi mình ít có dịp trò chuyện, tui vẫn chúc Phương Anh một mùa Giáng sinh an lành và tràn ngập tiếng cười 🎄. Nhớ chú ý sức khỏe vì trời cuối năm dễ lạnh, ăn no ngủ sớm và mặc ấm nha 🧣. Qua Noel là thi rồi, chúc Phương Anh ôn bài thật vững và rinh về thật nhiều điểm cao nhé ✨!" },
-      { name: "Trần Mai", content: "Chào Mai nhé, Minh Anh đâyyy! ❄️ Tuy tụi mình ít khi gặp gỡ, nhưng nhân dịp cuối năm tui chúc Mai đón một Giáng sinh thật trọn vẹn và bình yên 🎄. Trời dạo này se lạnh rồi, Mai nhớ ăn no, ngủ đủ giấc và khoác áo ấm khi ra ngoài nha 🧥. Xong Noel là tới kỳ thi rồi, chúc Mai ôn bài thong thả mà kết quả vẫn thật rực rỡ nhé 🍀!" },
+      { name: "Trần Mai", content: "Chào Mai nhé, Minh Anh đâyyy! ❄️ Tuy tui mình ít khi gặp gỡ, nhưng nhân dịp cuối năm tui chúc Mai đón một Giáng sinh thật trọn vẹn và bình yên 🎄. Trời dạo này se lạnh rồi, Mai nhớ ăn no, ngủ đủ giấc và khoác áo ấm khi ra ngoài nha 🧥. Xong Noel là tới kỳ thi rồi, chúc Mai ôn bài thong thả mà kết quả vẫn thật rực rỡ nhé 🍀!" },
       { name: "Vy Oanh", content: "Chào Vy Oanh nhé, Minh Anh đâyyy! 🔔 Dù tụi mình chưa tiếp xúc nhiều, nhưng không khí Noel đang về nên tui muốn chúc Oanh thật nhiều sức khỏe và hạnh phúc 🎁. Thời tiết cuối năm dễ làm mình mệt, Oanh nhớ ăn nóng uống ấm, ngủ sớm giữ sức nha 🧣. Ngay sau lễ là thi rồi, chúc Oanh làm bài thật mạch lạc và đạt điểm cao thật đỉnh nhé ✨!" },
       { name: "Nguyễn Kim Khánh", content: "Chào Khánh nhé, Minh Anh đâyyy! 🎄 Giáng sinh đến rồi, tui gửi chút không khí Noel thật ấm áp đến Khánh nha 🙆🏼‍♀️. Tui ấn tượng với Khánh cực kỳ từ đợt Khánh tìm tòi tạo web làm brb cho mọi người luôn â🤧, tui thấy tinh thần học hỏi của Khánh đỉnh thật sự ✨. Dạo này trời cuối năm dễ trở gió lạnh, Khánh nhớ ăn no, ngủ đủ giấc và giữ ấm kỹ đừng để bị cảm nhé 🧣☕. Xong Noel là tới kỳ thi rồi, tui chúc Khánh giữ vững sự nhạy bén đó để ôn bài thật mượt, vào phòng thi tự tin và rinh về điểm số thật cao nha! Giáng sinh vui vẻ nhé Khánh ☃️❤️." },
       { name: "Quynh Trang", content: "Chào Trang nhé, Minh Anh đâyyy! ❄️ Dù tụi mình chưa có dịp tiếp xúc nhiều, nhưng mùa lễ hội cuối năm gõ cửa rồi nên tui vẫn muốn gửi tặng Trang một lời chúc Giáng sinh thật bình yên và rạng rỡ 🎄. Thời tiết dạo này hay se lạnh bất chợt, Trang nhớ tự chăm sóc bản thân, ăn uống đầy đủ, ngủ sớm giữ sức và mặc ấm khi ra ngoài nhé 💃🏻💃🏻. Ngay sau Noel là bước vào kỳ thi rồi, tui chúc Trang ôn bài nhẹ đầu, gặp toàn câu tủ và làm bài đạt kết quả thật xuất sắc nha! Chúc Trang đón một mùa Giáng sinh ngọt ngào và ngập tràn quà xinh 🎁✨." }
@@ -748,32 +763,42 @@
       document.getElementById(screenId)?.classList.add('active');
     }
 
-    function spawnSoftIcons(x, y) {
-      const icons = ['🎀', '✨', '💖'];
-      icons.forEach((icon, i) => {
+    function spawnMusicAndPinkBurst(x, y, extraBurst = false) {
+      const icons = extraBurst
+        ? ['♪', '♫', '🎵', '🎶', '🩷', '🎀', '🌸', '💖', '✨']
+        : ['🎀', '✨', '💖', '🩷'];
+      const count = extraBurst ? 9 : 3;
+      for (let i = 0; i < count; i++) {
         const el = document.createElement('span');
         el.className = 'floating-icon';
-        el.textContent = icon;
-        const angle = (-Math.PI / 2) + (i - 1) * 0.55;
-        const dist = 28 + Math.random() * 16;
+        el.textContent = icons[i % icons.length];
+        el.style.color = icons[i % icons.length].match(/[♪♫🎵🎶]/) ? '#d45d8b' : '';
+        const angle = (-Math.PI / 2) + ((i / Math.max(1, count - 1)) - 0.5) * 1.9;
+        const dist = (extraBurst ? 42 : 28) + Math.random() * 28;
         el.style.left = x + 'px';
         el.style.top = y + 'px';
         el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
         el.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
-        el.style.setProperty('--rot', (i - 1) * 18 + 'deg');
+        el.style.setProperty('--rot', (Math.random() * 44 - 22) + 'deg');
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 750);
-      });
+        setTimeout(() => el.remove(), 880);
+      }
     }
 
     document.addEventListener('pointerup', (e) => {
       const btn = e.target.closest('button, a.tap-btn');
       if (!btn || btn.disabled) return;
-      if (btn.id !== 'btnToggleMute') playTapSound('tap');
+      if (!btn.classList.contains('voice-card') && btn.id !== 'btnToggleMute') {
+        playTapSound('tap');
+      }
       btn.classList.remove('gentle-pop');
       void btn.offsetWidth;
       btn.classList.add('gentle-pop');
-      spawnSoftIcons(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
+      spawnMusicAndPinkBurst(
+        e.clientX || window.innerWidth / 2,
+        e.clientY || window.innerHeight / 2,
+        btn.classList.contains('voice-card')
+      );
       setTimeout(() => btn.classList.remove('gentle-pop'), 280);
     });
 
@@ -914,7 +939,7 @@
       letterModal.classList.remove('hidden');
     }
     document.getElementById('btnNextToPage9').addEventListener('click', () => { letterModal.classList.add('hidden'); showScreen('screen-9'); });
-    document.getElementById('btnBackToDeck').addEventListener('click', () => showScreen('screen-8'));
+    document.getElementById('btnBackToDeck').addEventListener('click', () => { stopVoice(); showScreen('screen-8'); });
     document.getElementById('btnSwipeLeft').addEventListener('click', () => swipeCard(cardStack.querySelector('.tinder-card:last-child'), -1));
     document.getElementById('btnSwipeRight').addEventListener('click', () => swipeCard(cardStack.querySelector('.tinder-card:last-child'), 1));
     document.getElementById('btnOpenCurrent').addEventListener('click', () => { if (currentIndex < deck.length) openLetter(deck[currentIndex]); });
@@ -940,7 +965,7 @@
       if (item) openLetter(item);
     });
 
-    // 2. Spotify riêng cho phiên (sessionStorage)
+    // Spotify riêng cho phiên (sessionStorage)
     const btnToggleMusicForm = document.getElementById('btnToggleMusicForm');
     const musicFormBox = document.getElementById('musicFormBox');
     const spotifyDiscLink = document.getElementById('spotifyDiscLink');
@@ -968,98 +993,97 @@
     });
     applySessionSpotify(sessionStorage.getItem('cloveris_spotify_url'));
 
-    // 8. Trang 9: Góc tâm thư cộng đồng (localStorage + bay lơ lửng + xóa theo email)
-    const STORAGE_KEY = 'cloveris_community_letters_v1';
-    const communityLettersList = document.getElementById('communityLettersList');
-    const communityCount = document.getElementById('communityCount');
-    let pendingDeleteId = null;
+    // Trang 9: Voice theo thứ tự JAMES, JUHOON, MARTIN, SEONGHYEON, KEONHO
+    // Ánh xạ đúng 5 file trong thư mục voices/:
+    // index 0 -> SEONGHYEON (file 1)
+    // index 1 -> JUHOON (file 2)
+    // index 2 -> MARTIN (file 3)
+    // index 3 -> JAMES (file 4)
+    // index 4 -> KEONHO (file 5)
+    const VOICE_URLS = [
+      './voices/voice-1-seonghyeon.mp3',
+      './voices/voice-2-juhoon.mp3',
+      './voices/voice-3-martin.mp3',
+      './voices/voice-4-james.mp3',
+      './voices/voice-5-keonho.mp3'
+    ];
 
-    function getCommunityLetters() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
-    }
-    function saveCommunityLetters(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    }
-    function maskEmail(email) {
-      const [user, domain] = String(email).split('@');
-      return domain ? `${user.slice(0, 2)}***@${domain}` : '***';
+    const voicePlayer = document.getElementById('memberVoicePlayer');
+    const voiceStatusText = document.getElementById('voiceStatusText');
+    const voiceButtons = document.querySelectorAll('.voice-card');
+    let activeMember = null;
+    let fallbackTimer = null;
+
+    function playFallbackChime(idx) {
+      if (!soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        const notes = [523.25, 587.33, 659.25, 783.99, 880.0];
+        const base = notes[idx % notes.length];
+        [1, 1.25, 1.5].forEach((mult, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const startAt = audioCtx.currentTime + i * 0.11;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(base * mult, startAt);
+          gain.gain.setValueAtTime(0.001, startAt);
+          gain.gain.linearRampToValueAtTime(0.07, startAt + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, startAt + 0.35);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(startAt);
+          osc.stop(startAt + 0.36);
+        });
+      } catch (e) {}
     }
 
-    function renderCommunityLetters() {
-      const list = getCommunityLetters();
-      communityCount.textContent = `${list.length} thư`;
-      if (!list.length) {
-        communityLettersList.innerHTML = `<p class="text-xs text-center text-[#9f637b] bg-white/85 rounded-2xl p-4 border border-[#ffd4e5]">Chưa có tâm thư nào, hãy gửi lá thư đầu tiên nhé 💌</p>`;
-        return;
-      }
-      communityLettersList.innerHTML = list.map((item, idx) => `
-        <article class="floating-letter bg-white/95 rounded-2xl border-2 border-[#ffd4e5] p-3.5 space-y-2 shadow-sm" style="animation-delay: ${(idx % 4) * -0.8}s">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <p class="font-bold text-sm text-[#c94e7d]">${escapeHtml(item.name)} 🎀</p>
-              <p class="text-[10.5px] text-[#a66780]">Email: ${maskEmail(item.email)}</p>
-            </div>
-            <button type="button" data-delete-id="${item.id}" class="tap-btn px-2.5 py-1 rounded-xl bg-[#ffe6f0] hover:bg-[#ffd0e3] text-[#c94e7d] text-[11px] font-bold">
-              Xóa
-            </button>
-          </div>
-          <p class="text-xs text-[#6b3b4e] whitespace-pre-line leading-relaxed">${escapeHtml(item.message)}</p>
-        </article>
-      `).join('');
+    function stopVoice() {
+      clearTimeout(fallbackTimer);
+      voicePlayer.pause();
+      voicePlayer.currentTime = 0;
+      activeMember = null;
+      voiceButtons.forEach((b) => b.classList.remove('playing'));
+      voiceStatusText.textContent = 'Chạm vào tên để nghe voice • Nhấn lại để dừng 🎶';
     }
 
-    document.getElementById('communityLetterForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('senderName').value.trim();
-      const email = document.getElementById('senderEmail').value.trim().toLowerCase();
-      const message = document.getElementById('senderMessage').value.trim();
-      if (!name || !email || !message) return;
-      const list = getCommunityLetters();
-      list.unshift({ id: String(Date.now()), name, email, message });
-      saveCommunityLetters(list);
-      e.target.reset();
-      playTapSound('success');
-      document.getElementById('communityFeedback').textContent = 'Đã gửi! Tâm thư đang bay lơ lửng ✨';
-      renderCommunityLetters();
+    voiceButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const member = btn.dataset.member;
+        const idx = Number(btn.dataset.voiceIndex);
+
+        if (activeMember === member) {
+          stopVoice();
+          return;
+        }
+
+        stopVoice();
+        activeMember = member;
+        btn.classList.add('playing');
+        voiceStatusText.textContent = `Đang phát voice của ${member} 🩷🎶`;
+
+        const src = VOICE_URLS[idx];
+        if (!src) {
+          playFallbackChime(idx);
+          fallbackTimer = setTimeout(stopVoice, 2200);
+          return;
+        }
+
+        voicePlayer.src = src;
+        voicePlayer.play().catch(() => {
+          playFallbackChime(idx);
+          voiceStatusText.textContent = `Chưa tải được ${src} — đang phát chuông dự phòng ♪`;
+          fallbackTimer = setTimeout(stopVoice, 2200);
+        });
+      });
     });
 
-    const deleteModal = document.getElementById('deleteModal');
-    const deleteEmailInput = document.getElementById('deleteEmailInput');
-    const deleteErrorMsg = document.getElementById('deleteErrorMsg');
-
-    communityLettersList.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-delete-id]');
-      if (!btn) return;
-      pendingDeleteId = btn.dataset.deleteId;
-      deleteEmailInput.value = '';
-      deleteErrorMsg.textContent = '';
-      deleteModal.classList.remove('hidden');
-    });
-
-    document.getElementById('btnCancelDelete').addEventListener('click', () => {
-      pendingDeleteId = null;
-      deleteModal.classList.add('hidden');
-    });
-
-    document.getElementById('btnConfirmDelete').addEventListener('click', () => {
-      const list = getCommunityLetters();
-      const target = list.find((x) => x.id === pendingDeleteId);
-      if (!target) return;
-      if (deleteEmailInput.value.trim().toLowerCase() !== target.email.toLowerCase()) {
-        playTapSound('error');
-        deleteErrorMsg.textContent = 'Email không khớp, chỉ chủ thư mới xóa được!';
-        return;
-      }
-      saveCommunityLetters(list.filter((x) => x.id !== pendingDeleteId));
-      pendingDeleteId = null;
-      deleteModal.classList.add('hidden');
-      playTapSound('success');
-      renderCommunityLetters();
-    });
+    voicePlayer.addEventListener('ended', stopVoice);
 
     initDeck();
-    renderCommunityLetters();
   </script>
 </body>
 </html>
