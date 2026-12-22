@@ -48,7 +48,6 @@
       }
     }
 
-    /* 1. Hiệu ứng tuyết rơi nhẹ xuyên suốt mọi trang */
     #snowLayer {
       position: absolute;
       inset: 0;
@@ -75,7 +74,6 @@
       100% { transform: translate3d(var(--snow-drift, 24px), 106vh, 0) rotate(220deg); opacity: 0; }
     }
 
-    /* Nền trang trí từng màn hình */
     .bg-stripes-stars {
       background-color: #fff6f9;
       background-image:
@@ -335,11 +333,9 @@
 </head>
 <body>
   <div id="app-frame">
-
-    <!-- 1. Lớp tuyết rơi nhẹ xuyên suốt mọi trang -->
     <div id="snowLayer" aria-hidden="true"></div>
+    <audio id="bgmPlayer" src="./music/bgm.mp3" loop preload="auto"></audio>
 
-    <!-- 2. Đĩa CD Spotify mini góc trên phải + nút + + nút bật/tắt âm thanh -->
     <div id="spotifyCorner" class="spotify-corner">
       <button id="btnToggleMute" type="button" title="Bật/Tắt âm thanh"
               class="tap-btn w-7 h-7 rounded-full bg-white/95 border border-[#ffc8dd] text-[#c94e7d] text-xs font-bold shadow-sm">
@@ -497,7 +493,6 @@
           </button>
         </div>
 
-        <!-- Lời cảm ơn -->
         <div class="bg-white/95 rounded-[28px] border-[3px] border-[#f49bc0] p-6 text-center shadow-[0_12px_28px_rgba(212,93,139,0.18)] space-y-2">
           <div class="text-2xl tracking-widest">🌸 🎀 🩷 🎀 🌸</div>
           <h3 class="font-bold text-[1.45rem] leading-snug text-[#c94e7d]">
@@ -506,7 +501,6 @@
           <div class="text-lg tracking-widest text-[#e56b9d]">💖 ✨ 🌷 ✨ 💖</div>
         </div>
 
-        <!-- Phần voice: Dừng lại một chút cùng mấy bé nhaa -->
         <section class="bg-white/95 rounded-[28px] border-[3px] border-[#f49bc0] p-4 shadow-[0_10px_24px_rgba(212,93,139,0.16)] space-y-3">
           <div class="text-center">
             <h3 class="font-bold text-[1.15rem] text-[#c94e7d]">
@@ -551,7 +545,6 @@
           <audio id="memberVoicePlayer" preload="none"></audio>
         </section>
 
-        <!-- Mục theo dõi hoặc liên hệ Minh Anh -->
         <footer class="bg-white/95 rounded-[26px] border-2 border-[#f49bc0] p-4 text-center space-y-3 mb-4 shadow-sm">
           <p class="font-bold text-sm text-[#c94e7d] leading-snug">
             LIÊN HỆ HOẶC THEO DÕI MINH ANH NHÉ!!😚
@@ -590,7 +583,6 @@
       </div>
     </section>
 
-    <!-- MODAL ĐỌC TÂM THƯ -->
     <div id="letterModal" class="hidden fixed inset-0 z-50 bg-[#522839]/45 flex items-center justify-center p-4">
       <div class="w-full max-w-[360px] max-h-[82vh] bg-white rounded-[30px] border-[3px] border-[#ffc8dd] p-5 flex flex-col">
         <div class="flex items-center justify-between border-b border-dashed border-[#ffd4e5] pb-2.5 mb-3">
@@ -609,11 +601,9 @@
         </div>
       </div>
     </div>
-
   </div>
 
   <script>
-    // 1. Hiệu ứng tuyết rơi nhẹ xuyên suốt mọi trang
     (function initSnow() {
       const snowLayer = document.getElementById('snowLayer');
       if (!snowLayer) return;
@@ -633,7 +623,6 @@
       }
     })();
 
-    // 2. Âm thanh bấm nút bằng Web Audio API
     let audioCtx = null;
     let soundEnabled = true;
 
@@ -643,13 +632,10 @@
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return;
         if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-
         if (type === 'success') {
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(587.33, now);
@@ -658,8 +644,7 @@
           gain.gain.linearRampToValueAtTime(0.09, now + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.22);
           osc.connect(gain).connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.23);
+          osc.start(now); osc.stop(now + 0.23);
         } else if (type === 'error') {
           osc.type = 'sine';
           osc.frequency.setValueAtTime(260, now);
@@ -668,8 +653,7 @@
           gain.gain.linearRampToValueAtTime(0.08, now + 0.015);
           gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.18);
           osc.connect(gain).connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.19);
+          osc.start(now); osc.stop(now + 0.19);
         } else {
           osc.type = 'sine';
           osc.frequency.setValueAtTime(520, now);
@@ -678,22 +662,64 @@
           gain.gain.linearRampToValueAtTime(0.065, now + 0.01);
           gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.08);
           osc.connect(gain).connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.085);
+          osc.start(now); osc.stop(now + 0.085);
         }
       } catch (e) {}
     }
+
+    const BGM_URL = './bgm.mp3';
+    const bgmPlayer = document.getElementById('bgmPlayer');
+    const spotifyDisc = document.querySelector('.cd-mini');
+    let bgmUserPaused = false;
+    let bgmResumeAfterVoice = false;
+
+    function syncCdAnimation() {
+      if (!spotifyDisc) return;
+      const isPlaying = bgmPlayer && !bgmPlayer.paused && soundEnabled;
+      spotifyDisc.classList.toggle('paused', !isPlaying);
+    }
+
+    function tryPlayBgm() {
+      if (!bgmPlayer || bgmUserPaused || !soundEnabled) return Promise.resolve(false);
+      if (!bgmPlayer.getAttribute('src')) bgmPlayer.src = BGM_URL;
+      bgmPlayer.volume = 0.35;
+      return bgmPlayer.play()
+        .then(() => { syncCdAnimation(); return true; })
+        .catch(() => { syncCdAnimation(); return false; });
+    }
+
+    function unlockBgmOnFirstGesture() {
+      tryPlayBgm().then((ok) => {
+        if (ok) {
+          window.removeEventListener('pointerdown', unlockBgmOnFirstGesture);
+          window.removeEventListener('keydown', unlockBgmOnFirstGesture);
+        }
+      });
+    }
+
+    window.addEventListener('load', () => {
+      tryPlayBgm();
+      window.addEventListener('pointerdown', unlockBgmOnFirstGesture, { passive: true });
+      window.addEventListener('keydown', unlockBgmOnFirstGesture, { passive: true });
+    });
 
     const btnToggleMute = document.getElementById('btnToggleMute');
     btnToggleMute.addEventListener('click', (e) => {
       e.stopPropagation();
       soundEnabled = !soundEnabled;
       btnToggleMute.textContent = soundEnabled ? '🔊' : '🔇';
-      if (!soundEnabled) stopVoice();
-      if (soundEnabled) playTapSound('tap');
+      if (!soundEnabled) {
+        bgmUserPaused = true;
+        bgmPlayer.pause();
+        stopVoice();
+        syncCdAnimation();
+      } else {
+        bgmUserPaused = false;
+        playTapSound('tap');
+        tryPlayBgm();
+      }
     });
 
-    // Dữ liệu 61 lá thư
     const RAW_LETTERS = [
       { name: "Thằn Lằn", content: "Xin chào Lằn, tui là Minh Anh đâyyy. Mặc dù tui chỉ mới vô và đồng hành với Lằn quà vài mùa giải, nhưng tui vẫn luôn cảnh thấy Lằn là một leader rất tốt và đáng iuu mặc dù công việc chồng chất và off mạng xã hội vì cuộc sống riêng, nhưng lằn luôn hỏi thăm Cloveris qua người khác, tui rất thích điểm này đóo, chúc Lằn có một cái giáng sinh thật vui vẻe😆 và chúc Lằn đỗ NV1 nhaaa, 17 tuổi phải làm gì😤 17 tuổi là phải bẻ gãy sững trâu đó nhaaa!!🫣🫣" },
       { name: "Thanh Cảnh", content: "Xin chào Cảnh, toy là Minh Anh đây hehe🤭. Trước hết, chú Cảnh có một cái Giáng sinh thật an lành, ấm áp và thật nhiều niềm vui nhenn😣😣 tui chưa tiếp xúc nhiều với Cảnh, nhưng Cảnh gây cho tui một cái ấn tượng rất sâu sắc từ cái cách Cảnh nhẹ nhàng chỉ bảo mọi người, luôn cố gắng làm công việc leader của mình thật tốt dù đang bận học ý💯. mong Cảnh luôn giữ sức khoẻ, không để bị ốm để tiếp tục được với Cloveris và Cortis nhaaa chúc Cảnh đợt thi này đạt được kết quả thật tốt và đỗ NV1 nhaaa🎀 cố lên! cố lênn!!" },
@@ -802,7 +828,6 @@
       setTimeout(() => btn.classList.remove('gentle-pop'), 280);
     });
 
-    // Trang 1
     const letterScrollBox = document.getElementById('letterScrollBox');
     const nextBtnContainer = document.getElementById('nextBtnContainer');
     const scrollHint = document.getElementById('scrollHint');
@@ -817,7 +842,6 @@
     setTimeout(checkScrollEnd, 250);
     document.getElementById('btnTiepTheo').addEventListener('click', () => showScreen('screen-2'));
 
-    // Trang 2
     const questionSteps = [
       { text: 'Nàng có muốn đọc tâm thư hămm??', yesPad: '14px 28px', yesSize: '1.25rem', noPad: '14px 24px', noSize: '1.2rem', showNo: true },
       { text: 'Hăm đọc thật ạ🥹', yesPad: '18px 34px', yesSize: '1.45rem', noPad: '11px 18px', noSize: '1rem', showNo: true },
@@ -841,7 +865,6 @@
     btnDaCo.addEventListener('click', () => showScreen('screen-7'));
     renderQuestionStep();
 
-    // Trang 7: Khóa PIN 2512
     const CORRECT_PIN = '2512';
     let enteredPin = '';
     const pinDots = document.querySelectorAll('.pin-dot');
@@ -878,7 +901,6 @@
     document.getElementById('btnPinDelete').addEventListener('click', () => { enteredPin = enteredPin.slice(0, -1); updatePinUI(); });
     document.getElementById('btnPinClear').addEventListener('click', () => { enteredPin = ''; updatePinUI(); });
 
-    // Trang 8: Bộ thẻ Tinder 61 lá thư
     let deck = [], currentIndex = 0, isSwiping = false;
     const cardStack = document.getElementById('cardStack');
     const cardCounter = document.getElementById('cardCounter');
@@ -965,7 +987,6 @@
       if (item) openLetter(item);
     });
 
-    // Spotify riêng cho phiên (sessionStorage)
     const btnToggleMusicForm = document.getElementById('btnToggleMusicForm');
     const musicFormBox = document.getElementById('musicFormBox');
     const spotifyDiscLink = document.getElementById('spotifyDiscLink');
@@ -993,13 +1014,6 @@
     });
     applySessionSpotify(sessionStorage.getItem('cloveris_spotify_url'));
 
-    // Trang 9: Voice theo thứ tự JAMES, JUHOON, MARTIN, SEONGHYEON, KEONHO
-    // Ánh xạ đúng 5 file trong thư mục voices/:
-    // index 0 -> SEONGHYEON (file 1)
-    // index 1 -> JUHOON (file 2)
-    // index 2 -> MARTIN (file 3)
-    // index 3 -> JAMES (file 4)
-    // index 4 -> KEONHO (file 5)
     const VOICE_URLS = [
       './voice-1-seonghyeon.mp3',
       './voice-2-juhoon.mp3',
@@ -1020,9 +1034,7 @@
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return;
         if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         const notes = [523.25, 587.33, 659.25, 783.99, 880.0];
         const base = notes[idx % notes.length];
         [1, 1.25, 1.5].forEach((mult, i) => {
@@ -1035,8 +1047,7 @@
           gain.gain.linearRampToValueAtTime(0.07, startAt + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.0008, startAt + 0.35);
           osc.connect(gain).connect(audioCtx.destination);
-          osc.start(startAt);
-          osc.stop(startAt + 0.36);
+          osc.start(startAt); osc.stop(startAt + 0.36);
         });
       } catch (e) {}
     }
@@ -1048,6 +1059,10 @@
       activeMember = null;
       voiceButtons.forEach((b) => b.classList.remove('playing'));
       voiceStatusText.textContent = 'Chạm vào tên để nghe voice • Nhấn lại để dừng 🎶';
+      if (bgmResumeAfterVoice) {
+        bgmResumeAfterVoice = false;
+        tryPlayBgm();
+      }
     }
 
     voiceButtons.forEach((btn) => {
@@ -1060,7 +1075,17 @@
           return;
         }
 
-        stopVoice();
+        if (bgmPlayer && !bgmPlayer.paused) {
+          bgmResumeAfterVoice = true;
+          bgmPlayer.pause();
+          syncCdAnimation();
+        }
+
+        clearTimeout(fallbackTimer);
+        voicePlayer.pause();
+        voicePlayer.currentTime = 0;
+        voiceButtons.forEach((b) => b.classList.remove('playing'));
+
         activeMember = member;
         btn.classList.add('playing');
         voiceStatusText.textContent = `Đang phát voice của ${member} 🩷🎶`;
